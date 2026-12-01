@@ -6024,6 +6024,5137 @@ Penjelasan: Memanggil `main()` (hasilnya tidak disimpan; yang penting efeknya).
 
 ~~~~
 
+## gui.py
+
+~~~~text
+File: gui.py
+
+Line 1:
+Kode: """GUI desktop (Tkinter/ttk) untuk simulasi Smart Home Automation.
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 2:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 3:
+Kode: Peran file ini: lapisan presentasi + interaksi di atas simulasi yang SUDAH ADA.
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 4:
+Kode: Tidak ada logika Boolean, kebijakan energi, atau aturan keamanan yang
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 5:
+Kode: diimplementasikan ulang di sini -- semua keputusan tetap dijalankan oleh
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 6:
+Kode: modul asli (security.py, lighting.py, energy_manager.py, sensors.py,
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 7:
+Kode: appliances.py, boolean_operations.py) lewat kelas SmartHome di main.py.
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 8:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 9:
+Kode: Jalankan dengan:  python gui.py
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 10:
+Kode: CLI tetap berjalan seperti biasa: python main.py
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 11:
+Kode: """
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 12:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 13:
+Kode: import tkinter as tk
+Penjelasan: Mengimpor modul: tkinter.
+
+Line 14:
+Kode: from collections import deque
+Penjelasan: Mengimpor deque dari modul `collections`.
+
+Line 15:
+Kode: from datetime import datetime
+Penjelasan: Mengimpor datetime dari modul `datetime`.
+
+Line 16:
+Kode: from tkinter import font as tkfont, messagebox, ttk
+Penjelasan: Mengimpor font, messagebox, ttk dari modul `tkinter`.
+
+Line 17:
+Kode: from typing import Any, Callable, Dict, List, Optional, Tuple
+Penjelasan: Mengimpor Any, Callable, Dict, List, Optional, Tuple dari modul `typing`.
+
+Line 18:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 19:
+Kode: import energy_manager as em
+Penjelasan: Mengimpor modul: energy_manager.
+
+Line 20:
+Kode: from appliances import Appliance
+Penjelasan: Mengimpor Appliance dari modul `appliances`.
+
+Line 21:
+Kode: from boolean_operations import (OPERATOR_NAMES, evaluate_operator, operator_arity,
+Penjelasan: Mengimpor OPERATOR_NAMES, evaluate_operator, operator_arity, truth_table dari modul `boolean_operations`.
+
+Line 22:
+Kode:                                 truth_table)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 21 (`from boolean_operations import (OPERATOR_NAMES, evaluate_...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 23:
+Kode: from config import (CATEGORY_CONDITIONAL, CATEGORY_ESSENTIAL, CATEGORY_NON_ESSENTIAL,
+Penjelasan: Mengimpor CATEGORY_CONDITIONAL, CATEGORY_ESSENTIAL, CATEGORY_NON_ESSENTIAL, default_config, load_config dari modul `config`.
+
+Line 24:
+Kode:                     default_config, load_config)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 23 (`from config import (CATEGORY_CONDITIONAL, CATEGORY_ESSENT...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 25:
+Kode: from energy_manager import (nonessential_allowed, request_turn_on, total_energy_kwh,
+Penjelasan: Mengimpor nonessential_allowed, request_turn_on, total_energy_kwh, usage_flags dari modul `energy_manager`.
+
+Line 26:
+Kode:                             usage_flags)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 25 (`from energy_manager import (nonessential_allowed, request...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 27:
+Kode: from lighting import LightingMode, evaluate_lighting
+Penjelasan: Mengimpor LightingMode, evaluate_lighting dari modul `lighting`.
+
+Line 28:
+Kode: from main import SmartHome
+Penjelasan: Mengimpor SmartHome dari modul `main`.
+
+Line 29:
+Kode: from security import evaluate_security
+Penjelasan: Mengimpor evaluate_security dari modul `security`.
+
+Line 30:
+Kode: from sensors import diagnostics_incomplete, door_mismatch, no_activity
+Penjelasan: Mengimpor diagnostics_incomplete, door_mismatch, no_activity dari modul `sensors`.
+
+Line 31:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 32:
+Kode: # ---------------------------------------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 33:
+Kode: # Tema visual (dark-first, aksen cyan, hijau/amber/merah untuk status)
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 34:
+Kode: # ---------------------------------------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 35:
+Kode: BG = "#0b1420"
+Penjelasan: Menetapkan konstanta/variabel modul `BG` dengan nilai `"#0b1420"`.
+
+Line 36:
+Kode: PANEL = "#131e2a"
+Penjelasan: Menetapkan konstanta/variabel modul `PANEL` dengan nilai `"#131e2a"`.
+
+Line 37:
+Kode: PANEL_ALT = "#182534"
+Penjelasan: Menetapkan konstanta/variabel modul `PANEL_ALT` dengan nilai `"#182534"`.
+
+Line 38:
+Kode: BORDER = "#243546"
+Penjelasan: Menetapkan konstanta/variabel modul `BORDER` dengan nilai `"#243546"`.
+
+Line 39:
+Kode: BORDER_SOFT = "#1c2b3a"
+Penjelasan: Menetapkan konstanta/variabel modul `BORDER_SOFT` dengan nilai `"#1c2b3a"`.
+
+Line 40:
+Kode: TEXT = "#e8f0f8"
+Penjelasan: Menetapkan konstanta/variabel modul `TEXT` dengan nilai `"#e8f0f8"`.
+
+Line 41:
+Kode: MUTED = "#93a7bd"
+Penjelasan: Menetapkan konstanta/variabel modul `MUTED` dengan nilai `"#93a7bd"`.
+
+Line 42:
+Kode: DIM = "#7c90a6"  # 5.1:1 pada PANEL -> lolos WCAG AA untuk teks normal
+Penjelasan: Menetapkan konstanta/variabel modul `DIM` dengan nilai `"#7c90a6"`.
+
+Line 43:
+Kode: ACCENT = "#38bdf8"
+Penjelasan: Menetapkan konstanta/variabel modul `ACCENT` dengan nilai `"#38bdf8"`.
+
+Line 44:
+Kode: ACCENT_SOFT = "#0e3a4d"
+Penjelasan: Menetapkan konstanta/variabel modul `ACCENT_SOFT` dengan nilai `"#0e3a4d"`.
+
+Line 45:
+Kode: OK = "#34d399"
+Penjelasan: Menetapkan konstanta/variabel modul `OK` dengan nilai `"#34d399"`.
+
+Line 46:
+Kode: OK_SOFT = "#123a2e"
+Penjelasan: Menetapkan konstanta/variabel modul `OK_SOFT` dengan nilai `"#123a2e"`.
+
+Line 47:
+Kode: WARN = "#fbbf24"
+Penjelasan: Menetapkan konstanta/variabel modul `WARN` dengan nilai `"#fbbf24"`.
+
+Line 48:
+Kode: WARN_SOFT = "#3a2f11"
+Penjelasan: Menetapkan konstanta/variabel modul `WARN_SOFT` dengan nilai `"#3a2f11"`.
+
+Line 49:
+Kode: DANGER = "#f87171"
+Penjelasan: Menetapkan konstanta/variabel modul `DANGER` dengan nilai `"#f87171"`.
+
+Line 50:
+Kode: DANGER_SOFT = "#3f1f1f"
+Penjelasan: Menetapkan konstanta/variabel modul `DANGER_SOFT` dengan nilai `"#3f1f1f"`.
+
+Line 51:
+Kode: NEUTRAL_SOFT = "#1d2b3b"
+Penjelasan: Menetapkan konstanta/variabel modul `NEUTRAL_SOFT` dengan nilai `"#1d2b3b"`.
+
+Line 52:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 53:
+Kode: FONTS: Dict[str, Tuple] = {}
+Penjelasan: Mendeklarasikan variabel `FONTS` bertipe `Dict[str, Tuple]` dengan nilai awal `{}`.
+
+Line 54:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 55:
+Kode: PAGES: List[Tuple[str, str]] = [
+Penjelasan: Mendeklarasikan variabel `PAGES` bertipe `List[Tuple[str, str]]` dengan nilai awal `[ ("dashboard", "Dashboard"), ("settings", "Pengaturan"), ("logic", "Logika & Demonstrasi"), ]`.
+
+Line 56:
+Kode:     ("dashboard", "Dashboard"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 55 (`PAGES: List[Tuple[str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 57:
+Kode:     ("settings", "Pengaturan"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 55 (`PAGES: List[Tuple[str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 58:
+Kode:     ("logic", "Logika & Demonstrasi"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 55 (`PAGES: List[Tuple[str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 59:
+Kode: ]
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 55 (`PAGES: List[Tuple[str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 60:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 61:
+Kode: SENSOR_ROWS: List[Tuple[str, str, str, str]] = [
+Penjelasan: Mendeklarasikan variabel `SENSOR_ROWS` bertipe `List[Tuple[str, str, str, str]]` dengan nilai awal `[ # (field, label, teks saat True, teks saat False) ("door_open", "Sensor pintu utama", "TERBUKA", "TERTUTU...`.
+
+Line 62:
+Kode:     # (field, label, teks saat True, teks saat False)
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 63:
+Kode:     ("door_open", "Sensor pintu utama", "TERBUKA", "TERTUTUP"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 61 (`SENSOR_ROWS: List[Tuple[str, str, str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 64:
+Kode:     ("door_open_redundant", "Sensor pintu redundan", "TERBUKA", "TERTUTUP"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 61 (`SENSOR_ROWS: List[Tuple[str, str, str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 65:
+Kode:     ("motion_detected", "Sensor gerak", "TERDETEKSI", "TIDAK TERDETEKSI"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 61 (`SENSOR_ROWS: List[Tuple[str, str, str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 66:
+Kode:     ("motion_sensor_online", "Sensor gerak online", "ONLINE", "OFFLINE"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 61 (`SENSOR_ROWS: List[Tuple[str, str, str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 67:
+Kode:     ("occupied", "Ruangan ditempati", "DITEMPATI", "KOSONG"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 61 (`SENSOR_ROWS: List[Tuple[str, str, str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 68:
+Kode:     ("dark", "Ruangan gelap", "GELAP", "TERANG"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 61 (`SENSOR_ROWS: List[Tuple[str, str, str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 69:
+Kode: ]
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 61 (`SENSOR_ROWS: List[Tuple[str, str, str, str]] = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 70:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 71:
+Kode: OPERATOR_INFO: Dict[str, str] = {
+Penjelasan: Mendeklarasikan variabel `OPERATOR_INFO` bertipe `Dict[str, str]` dengan nilai awal `{ "AND": "AND bernilai TRUE hanya jika SEMUA masukan TRUE. " "Dipakai sistem untuk alarm (mode_keamanan AND...`.
+
+Line 72:
+Kode:     "AND": "AND bernilai TRUE hanya jika SEMUA masukan TRUE. "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 73:
+Kode:            "Dipakai sistem untuk alarm (mode_keamanan AND aktivitas) "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 74:
+Kode:            "dan lampu otomatis (occupied AND dark).",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 75:
+Kode:     "OR": "OR bernilai TRUE jika MINIMAL SATU masukan TRUE. "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 76:
+Kode:           "Dipakai untuk mendeteksi aktivitas: pintu terbuka OR gerakan.",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 77:
+Kode:     "NOT": "NOT membalik satu nilai masukan. "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 78:
+Kode:            "Dipakai kebijakan hemat energi: NOT energy_saving_mode.",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 79:
+Kode:     "XOR": "XOR bernilai TRUE jika kedua masukan BERBEDA. "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 80:
+Kode:            "Dipakai HANYA sebagai diagnostik: membandingkan sensor pintu utama "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 81:
+Kode:            "dengan sensor pintu redundan. Bukan keputusan aktuator.",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 82:
+Kode:     "NAND": "NAND adalah kebalikan AND (FALSE hanya jika semua TRUE). "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 83:
+Kode:             "Dipakai HANYA sebagai diagnostik kelengkapan sensor.",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 84:
+Kode:     "NOR": "NOR adalah kebalikan OR (TRUE hanya jika semua FALSE). "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 85:
+Kode:            "Dipakai HANYA sebagai diagnostik: 'tidak ada aktivitas sama sekali'.",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 86:
+Kode: }
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 71 (`OPERATOR_INFO: Dict[str, str] = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 87:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 88:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 89:
+Kode: def init_fonts(root: tk.Misc) -> None:
+Penjelasan: Mendefinisikan fungsi `init_fonts` dengan parameter: root: tk.Misc dan tipe kembalian `None`. Tujuan: Memilih font yang tersedia di sistem, lalu menyiapkan ukuran tiap peran.
+
+Line 90:
+Kode:     """Memilih font yang tersedia di sistem, lalu menyiapkan ukuran tiap peran."""
+Penjelasan: Bagian docstring `init_fonts`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 91:
+Kode:     families = set(tkfont.families(root))
+Penjelasan: Menetapkan variabel `families` dengan nilai `set(tkfont.families(root))`.
+
+Line 92:
+Kode:     sans = next((f for f in ("Inter", "Segoe UI", "Ubuntu", "Noto Sans",
+Penjelasan: Menetapkan variabel `sans` dengan nilai `next((f for f in ("Inter", "Segoe UI", "Ubuntu", "Noto Sans", "DejaVu Sans", "Helvetica") if f in families)...`.
+
+Line 93:
+Kode:                              "DejaVu Sans", "Helvetica") if f in families), "TkDefaultFont")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 92 (`sans = next((f for f in ("Inter", "Segoe UI", "Ubuntu", "...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 94:
+Kode:     mono = next((f for f in ("JetBrains Mono", "Fira Code", "DejaVu Sans Mono",
+Penjelasan: Menetapkan variabel `mono` dengan nilai `next((f for f in ("JetBrains Mono", "Fira Code", "DejaVu Sans Mono", "Ubuntu Mono", "Courier New") if f in ...`.
+
+Line 95:
+Kode:                              "Ubuntu Mono", "Courier New") if f in families), "TkFixedFont")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 94 (`mono = next((f for f in ("JetBrains Mono", "Fira Code", "...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 96:
+Kode:     # Ukuran font NEGATIF = piksel, bukan poin. Ini penting: pada display HiDPI
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 97:
+Kode:     # tk scaling bisa 2.6+, sehingga ukuran poin membesar 2-3x dan layout pecah.
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 98:
+Kode:     FONTS.update({
+Penjelasan: Memanggil `FONTS.update({ "title": (sans, -23, "bold"), "h2": (sans, -14, "bold"), "body": (sans, -13), "body_bold": (...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 99:
+Kode:         "title": (sans, -23, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 100:
+Kode:         "h2": (sans, -14, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 101:
+Kode:         "body": (sans, -13),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 102:
+Kode:         "body_bold": (sans, -13, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 103:
+Kode:         "small": (sans, -11),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 104:
+Kode:         "caption": (sans, -10, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 105:
+Kode:         "pill": (sans, -10, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 106:
+Kode:         "value": (sans, -24, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 107:
+Kode:         "mono": (mono, -11),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 108:
+Kode:         "mono_big": (mono, -17, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 109:
+Kode:         "nav": (sans, -14, "bold"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 110:
+Kode:     })
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 98 (`FONTS.update({`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Hubungan antarbaris (fungsi `init_fonts`, baris 89-110): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Memilih font yang tersedia di sistem, lalu menyiapkan ukuran tiap peran.
+
+Line 111:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 112:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 113:
+Kode: def setup_styles(root: tk.Misc) -> None:
+Penjelasan: Mendefinisikan fungsi `setup_styles` dengan parameter: root: tk.Misc dan tipe kembalian `None`. Tujuan: Menyiapkan tema ttk 'clam' dengan warna gelap yang konsisten.
+
+Line 114:
+Kode:     """Menyiapkan tema ttk 'clam' dengan warna gelap yang konsisten."""
+Penjelasan: Bagian docstring `setup_styles`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 115:
+Kode:     style = ttk.Style(root)
+Penjelasan: Menetapkan variabel `style` dengan nilai `ttk.Style(root)`.
+
+Line 116:
+Kode:     try:
+Penjelasan: Awal blok try: kode di bawahnya dijalankan dan kesalahan yang mungkin muncul ditangkap oleh blok except. Exception handling: menangani atau melaporkan kesalahan agar program tidak berhenti mendadak.
+
+Line 117:
+Kode:         style.theme_use("clam")
+Penjelasan: Memanggil `style.theme_use("clam")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 118:
+Kode:     except tk.TclError:
+Penjelasan: Penangkap kesalahan `except tk.TclError:`: dijalankan bila blok try melempar exception yang sesuai, sehingga program tidak berhenti mendadak.
+
+Line 119:
+Kode:         pass
+Penjelasan: Pernyataan kosong; tidak melakukan apa pun.
+
+Line 120:
+Kode:     style.configure(".", background=BG, foreground=TEXT, font=FONTS["body"])
+Penjelasan: Memanggil `style.configure(".", background=BG, foreground=TEXT, font=FONTS["body"])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 121:
+Kode:     style.configure("TFrame", background=BG)
+Penjelasan: Memanggil `style.configure("TFrame", background=BG)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 122:
+Kode:     style.configure("TLabel", background=BG, foreground=TEXT, font=FONTS["body"])
+Penjelasan: Memanggil `style.configure("TLabel", background=BG, foreground=TEXT, font=FONTS["body"])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 123:
+Kode:     style.configure("Card.TFrame", background=PANEL)
+Penjelasan: Memanggil `style.configure("Card.TFrame", background=PANEL)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 124:
+Kode:     style.configure("TButton", background=PANEL_ALT, foreground=TEXT, borderwidth=0,
+Penjelasan: Memanggil `style.configure("TButton", background=PANEL_ALT, foreground=TEXT, borderwidth=0, focusthickness=0, padding=...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 125:
+Kode:                     focusthickness=0, padding=(12, 7), font=FONTS["body_bold"])
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 124 (`style.configure("TButton", background=PANEL_ALT, foregrou...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 126:
+Kode:     style.map("TButton",
+Penjelasan: Memanggil `style.map("TButton", background=[("pressed", ACCENT_SOFT), ("active", "#223449")], foreground=[("disabled",...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 127:
+Kode:               background=[("pressed", ACCENT_SOFT), ("active", "#223449")],
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 126 (`style.map("TButton",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 128:
+Kode:               foreground=[("disabled", DIM)])
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 126 (`style.map("TButton",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 129:
+Kode:     style.configure("Accent.TButton", background=ACCENT_SOFT, foreground=ACCENT)
+Penjelasan: Memanggil `style.configure("Accent.TButton", background=ACCENT_SOFT, foreground=ACCENT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 130:
+Kode:     style.map("Accent.TButton", background=[("active", "#12506a")])
+Penjelasan: Memanggil `style.map("Accent.TButton", background=[("active", "#12506a")])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 131:
+Kode:     style.configure("Danger.TButton", background=DANGER_SOFT, foreground=DANGER)
+Penjelasan: Memanggil `style.configure("Danger.TButton", background=DANGER_SOFT, foreground=DANGER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 132:
+Kode:     style.map("Danger.TButton", background=[("active", "#552525")])
+Penjelasan: Memanggil `style.map("Danger.TButton", background=[("active", "#552525")])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 133:
+Kode:     style.configure("Ghost.TButton", background=PANEL, foreground=MUTED)
+Penjelasan: Memanggil `style.configure("Ghost.TButton", background=PANEL, foreground=MUTED)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 134:
+Kode:     style.map("Ghost.TButton", background=[("active", PANEL_ALT)], foreground=[("active", TEXT)])
+Penjelasan: Memanggil `style.map("Ghost.TButton", background=[("active", PANEL_ALT)], foreground=[("active", TEXT)])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 135:
+Kode:     style.configure("TRadiobutton", background=PANEL, foreground=MUTED,
+Penjelasan: Memanggil `style.configure("TRadiobutton", background=PANEL, foreground=MUTED, font=FONTS["body_bold"], padding=(6, 4))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 136:
+Kode:                     font=FONTS["body_bold"], padding=(6, 4))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 135 (`style.configure("TRadiobutton", background=PANEL, foregro...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 137:
+Kode:     style.map("TRadiobutton",
+Penjelasan: Memanggil `style.map("TRadiobutton", background=[("active", PANEL_ALT)], foreground=[("selected", ACCENT), ("active", ...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 138:
+Kode:               background=[("active", PANEL_ALT)],
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 137 (`style.map("TRadiobutton",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 139:
+Kode:               foreground=[("selected", ACCENT), ("active", TEXT)])
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 137 (`style.map("TRadiobutton",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 140:
+Kode:     style.configure("Treeview", background=PANEL_ALT, fieldbackground=PANEL_ALT,
+Penjelasan: Memanggil `style.configure("Treeview", background=PANEL_ALT, fieldbackground=PANEL_ALT, foreground=TEXT, borderwidth=0...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 141:
+Kode:                     foreground=TEXT, borderwidth=0, rowheight=24, font=FONTS["mono"])
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 140 (`style.configure("Treeview", background=PANEL_ALT, fieldba...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 142:
+Kode:     style.configure("Treeview.Heading", background=PANEL, foreground=MUTED,
+Penjelasan: Memanggil `style.configure("Treeview.Heading", background=PANEL, foreground=MUTED, borderwidth=0, font=FONTS["caption"])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 143:
+Kode:                     borderwidth=0, font=FONTS["caption"])
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 142 (`style.configure("Treeview.Heading", background=PANEL, for...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 144:
+Kode:     style.map("Treeview", background=[("selected", ACCENT_SOFT)],
+Penjelasan: Memanggil `style.map("Treeview", background=[("selected", ACCENT_SOFT)], foreground=[("selected", ACCENT)])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 145:
+Kode:               foreground=[("selected", ACCENT)])
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 144 (`style.map("Treeview", background=[("selected", ACCENT_SOF...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 146:
+Kode:     style.map("Treeview.Heading", background=[("active", PANEL)])
+Penjelasan: Memanggil `style.map("Treeview.Heading", background=[("active", PANEL)])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 147:
+Kode:     style.configure("Vertical.TScrollbar", background=PANEL_ALT, troughcolor=BG,
+Penjelasan: Memanggil `style.configure("Vertical.TScrollbar", background=PANEL_ALT, troughcolor=BG, borderwidth=0, arrowcolor=MUTE...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 148:
+Kode:                     borderwidth=0, arrowcolor=MUTED, width=10)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 147 (`style.configure("Vertical.TScrollbar", background=PANEL_A...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 149:
+Kode:     style.configure("TSpinbox", fieldbackground=PANEL_ALT, background=PANEL_ALT,
+Penjelasan: Memanggil `style.configure("TSpinbox", fieldbackground=PANEL_ALT, background=PANEL_ALT, foreground=TEXT, arrowcolor=MU...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 150:
+Kode:                     foreground=TEXT, arrowcolor=MUTED, borderwidth=0, padding=4)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 149 (`style.configure("TSpinbox", fieldbackground=PANEL_ALT, ba...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 151:
+Kode:     style.configure("TSeparator", background=BORDER_SOFT)
+Penjelasan: Memanggil `style.configure("TSeparator", background=BORDER_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `setup_styles`, baris 113-151): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Menyiapkan tema ttk 'clam' dengan warna gelap yang konsisten.
+
+Line 152:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 153:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 154:
+Kode: def pill(parent: tk.Misc, text: str = "", fg: str = MUTED, bg: str = NEUTRAL_SOFT) -> tk.Label:
+Penjelasan: Mendefinisikan fungsi `pill` dengan parameter: parent: tk.Misc, text: str='', fg: str=MUTED, bg: str=NEUTRAL_SOFT dan tipe kembalian `tk.Label`. Tujuan: Label kecil berbentuk 'badge' status.
+
+Line 155:
+Kode:     """Label kecil berbentuk 'badge' status."""
+Penjelasan: Bagian docstring `pill`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 156:
+Kode:     return tk.Label(parent, text=text, fg=fg, bg=bg, font=FONTS["pill"], padx=8, pady=2)
+Penjelasan: Mengembalikan hasil ekspresi `tk.Label(parent, text=text, fg=fg, bg=bg, font=FONTS["pill"], padx=8, pady=2)` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `pill`, baris 154-156): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Label kecil berbentuk 'badge' status.
+
+Line 157:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 158:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 159:
+Kode: def set_pill(label: Any, text: str, fg: str, bg: str) -> None:
+Penjelasan: Mendefinisikan fungsi `set_pill` dengan parameter: label: Any, text: str, fg: str, bg: str dan tipe kembalian `None`. Tujuan: Memperbarui isi badge status.
+
+Line 160:
+Kode:     """Memperbarui isi badge status."""
+Penjelasan: Bagian docstring `set_pill`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 161:
+Kode:     label.configure(text=text, fg=fg, bg=bg)
+Penjelasan: Memanggil `label.configure(text=text, fg=fg, bg=bg)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `set_pill`, baris 159-161): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Memperbarui isi badge status.
+
+Line 162:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 163:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 164:
+Kode: def wrap_paragraph(label: tk.Label, container: Optional[tk.Misc] = None,
+Penjelasan: Mendefinisikan fungsi `wrap_paragraph` dengan parameter: label: tk.Label, container: Optional[tk.Misc]=None, pad: int=34 dan tipe kembalian `tk.Label`. Tujuan: Membuat label paragraf membungkus teks sesuai lebar kontainernya.
+
+Line 165:
+Kode:                    pad: int = 34) -> tk.Label:
+Penjelasan: Lanjutan header yang dimulai pada baris 164: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 166:
+Kode:     """Membuat label paragraf membungkus teks sesuai lebar kontainernya.
+Penjelasan: Bagian docstring `wrap_paragraph`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 167:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 168:
+Kode:     Wraplength statis membuat label meminta lebar lebih besar dari jendela,
+Penjelasan: Bagian docstring `wrap_paragraph`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 169:
+Kode:     sehingga teks terpotong. Di sini wraplength dihitung dari lebar kontainer
+Penjelasan: Bagian docstring `wrap_paragraph`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 170:
+Kode:     (yang ditentukan layout, bukan isi label), jadi tidak ada osilasi layout.
+Penjelasan: Bagian docstring `wrap_paragraph`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 171:
+Kode:     """
+Penjelasan: Bagian docstring `wrap_paragraph`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 172:
+Kode:     holder = container if container is not None else label.master
+Penjelasan: Menetapkan variabel `holder` dengan nilai `container if container is not None else label.master`. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 173:
+Kode:     if int(label.cget("wraplength")) == 0:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `int(label.cget("wraplength")) == 0` bernilai True.
+
+Line 174:
+Kode:         label.configure(wraplength=280)
+Penjelasan: Memanggil `label.configure(wraplength=280)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 175:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 176:
+Kode:     def on_configure(event: "tk.Event") -> None:
+Penjelasan: Mendefinisikan fungsi `on_configure` dengan parameter: event: 'tk.Event' dan tipe kembalian `None`.
+
+Line 177:
+Kode:         width = max(event.width - pad, 90)
+Penjelasan: Menetapkan variabel `width` dengan nilai `max(event.width - pad, 90)`.
+
+Line 178:
+Kode:         if label.winfo_exists() and int(label.cget("wraplength")) != width:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `label.winfo_exists() and int(label.cget("wraplength")) != width` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 179:
+Kode:             label.configure(wraplength=width)
+Penjelasan: Memanggil `label.configure(wraplength=width)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_configure`, baris 176-179): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 180:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 181:
+Kode:     holder.bind("<Configure>", on_configure, add="+")
+Penjelasan: Memanggil `holder.bind("<Configure>", on_configure, add="+")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 182:
+Kode:     return label
+Penjelasan: Mengembalikan hasil ekspresi `label` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `wrap_paragraph`, baris 164-182): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Membuat label paragraf membungkus teks sesuai lebar kontainernya.
+
+Line 183:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 184:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 185:
+Kode: def text_label(parent: tk.Misc, text: str, **kwargs) -> tk.Label:
+Penjelasan: Mendefinisikan fungsi `text_label` dengan parameter: parent: tk.Misc, text: str, **kwargs dan tipe kembalian `tk.Label`. Tujuan: Label teks biasa dengan default tema gelap.
+
+Line 186:
+Kode:     """Label teks biasa dengan default tema gelap."""
+Penjelasan: Bagian docstring `text_label`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 187:
+Kode:     options = {"bg": PANEL, "fg": TEXT, "font": FONTS["body"], "anchor": "w", "justify": "left"}
+Penjelasan: Menetapkan variabel `options` dengan nilai `{"bg": PANEL, "fg": TEXT, "font": FONTS["body"], "anchor": "w", "justify": "left"}`.
+
+Line 188:
+Kode:     options.update(kwargs)
+Penjelasan: Memanggil `options.update(kwargs)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 189:
+Kode:     return tk.Label(parent, text=text, **options)
+Penjelasan: Mengembalikan hasil ekspresi `tk.Label(parent, text=text, **options)` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `text_label`, baris 185-189): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Label teks biasa dengan default tema gelap.
+
+Line 190:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 191:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 192:
+Kode: class Toggle(tk.Canvas):
+Penjelasan: Mendefinisikan class `Toggle` turunan tk.Canvas. Tujuan: Saklar ON/OFF sederhana berbasis Canvas (pengganti checkbox).
+
+Line 193:
+Kode:     """Saklar ON/OFF sederhana berbasis Canvas (pengganti checkbox)."""
+Penjelasan: Bagian docstring `Toggle`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 194:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 195:
+Kode:     def __init__(self, parent: tk.Misc, value: bool = False,
+Penjelasan: Mendefinisikan fungsi `__init__` dengan parameter: self, parent: tk.Misc, value: bool=False, command: Optional[Callable[[bool], None]]=None, bg: str=PANEL, width: int=46, height: int=22 dan tipe kembalian `None`.
+
+Line 196:
+Kode:                  command: Optional[Callable[[bool], None]] = None,
+Penjelasan: Lanjutan header yang dimulai pada baris 195: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 197:
+Kode:                  bg: str = PANEL, width: int = 46, height: int = 22) -> None:
+Penjelasan: Lanjutan header yang dimulai pada baris 195: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 198:
+Kode:         super().__init__(parent, width=width, height=height, bg=bg,
+Penjelasan: Memanggil `super().__init__(parent, width=width, height=height, bg=bg, highlightthickness=0, bd=0, cursor="hand2")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 199:
+Kode:                          highlightthickness=0, bd=0, cursor="hand2")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 198 (`super().__init__(parent, width=width, height=height, bg=bg,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 200:
+Kode:         # catatan: atribut Tk seperti self._w JANGAN ditimpa (path widget internal)
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 201:
+Kode:         self._tw, self._th = width, height
+Penjelasan: Menetapkan variabel `(self._tw, self._th)` dengan nilai `width, height`.
+
+Line 202:
+Kode:         self._value = bool(value)
+Penjelasan: Menetapkan variabel `self._value` dengan nilai `bool(value)`.
+
+Line 203:
+Kode:         self._command = command
+Penjelasan: Menetapkan variabel `self._command` dengan nilai `command`.
+
+Line 204:
+Kode:         self._track = self.create_oval(0, 0, height, height, width=0)
+Penjelasan: Menetapkan variabel `self._track` dengan nilai `self.create_oval(0, 0, height, height, width=0)`.
+
+Line 205:
+Kode:         self._track2 = self.create_rectangle(height / 2, 0, width - height / 2, height, width=0)
+Penjelasan: Menetapkan variabel `self._track2` dengan nilai `self.create_rectangle(height / 2, 0, width - height / 2, height, width=0)`.
+
+Line 206:
+Kode:         self._track3 = self.create_oval(width - height, 0, width, height, width=0)
+Penjelasan: Menetapkan variabel `self._track3` dengan nilai `self.create_oval(width - height, 0, width, height, width=0)`.
+
+Line 207:
+Kode:         self._knob = self.create_oval(0, 0, 0, 0, width=0, fill="#ffffff")
+Penjelasan: Menetapkan variabel `self._knob` dengan nilai `self.create_oval(0, 0, 0, 0, width=0, fill="#ffffff")`.
+
+Line 208:
+Kode:         self.bind("<Button-1>", self._on_click)
+Penjelasan: Memanggil `self.bind("<Button-1>", self._on_click)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 209:
+Kode:         self._render()
+Penjelasan: Memanggil `self._render()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `__init__`, baris 195-209): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 210:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 211:
+Kode:     def _render(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_render` dengan parameter: self dan tipe kembalian `None`.
+
+Line 212:
+Kode:         fill = ACCENT if self._value else "#2c3d51"
+Penjelasan: Menetapkan variabel `fill` dengan nilai `ACCENT if self._value else "#2c3d51"`.
+
+Line 213:
+Kode:         for item in (self._track, self._track2, self._track3):
+Penjelasan: Perulangan for: variabel `item` mengambil tiap elemen dari `(self._track, self._track2, self._track3)`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 214:
+Kode:             self.itemconfigure(item, fill=fill)
+Penjelasan: Memanggil `self.itemconfigure(item, fill=fill)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 215:
+Kode:         pad = 3
+Penjelasan: Menetapkan variabel `pad` dengan nilai `3`.
+
+Line 216:
+Kode:         d = self._th - 2 * pad
+Penjelasan: Menetapkan variabel `d` dengan nilai `self._th - 2 * pad`.
+
+Line 217:
+Kode:         x = (self._tw - self._th + pad) if self._value else pad
+Penjelasan: Menetapkan variabel `x` dengan nilai `(self._tw - self._th + pad) if self._value else pad`.
+
+Line 218:
+Kode:         self.coords(self._knob, x, pad, x + d, pad + d)
+Penjelasan: Memanggil `self.coords(self._knob, x, pad, x + d, pad + d)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 219:
+Kode:         self.itemconfigure(self._knob, fill="#0b1420" if self._value else "#8ba0b8")
+Penjelasan: Memanggil `self.itemconfigure(self._knob, fill="#0b1420" if self._value else "#8ba0b8")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_render`, baris 211-219): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 220:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 221:
+Kode:     def _on_click(self, _event: "tk.Event") -> None:
+Penjelasan: Mendefinisikan fungsi `_on_click` dengan parameter: self, _event: 'tk.Event' dan tipe kembalian `None`.
+
+Line 222:
+Kode:         self._value = not self._value
+Penjelasan: Menetapkan variabel `self._value` dengan nilai `not self._value`. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 223:
+Kode:         self._render()
+Penjelasan: Memanggil `self._render()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 224:
+Kode:         if self._command is not None:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._command is not None` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 225:
+Kode:             self._command(self._value)
+Penjelasan: Memanggil `self._command(self._value)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_on_click`, baris 221-225): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 226:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 227:
+Kode:     def set(self, value: bool, emit: bool = False) -> None:
+Penjelasan: Mendefinisikan fungsi `set` dengan parameter: self, value: bool, emit: bool=False dan tipe kembalian `None`. Tujuan: Mengubah nilai saklar; emit=False agar tidak memicu callback (hindari loop).
+
+Line 228:
+Kode:         """Mengubah nilai saklar; emit=False agar tidak memicu callback (hindari loop)."""
+Penjelasan: Bagian docstring `set`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 229:
+Kode:         if self._value == bool(value):
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._value == bool(value)` bernilai True.
+
+Line 230:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 231:
+Kode:         self._value = bool(value)
+Penjelasan: Menetapkan variabel `self._value` dengan nilai `bool(value)`.
+
+Line 232:
+Kode:         self._render()
+Penjelasan: Memanggil `self._render()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 233:
+Kode:         if emit and self._command is not None:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `emit and self._command is not None` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 234:
+Kode:             self._command(self._value)
+Penjelasan: Memanggil `self._command(self._value)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `set`, baris 227-234): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Mengubah nilai saklar; emit=False agar tidak memicu callback (hindari loop).
+
+Line 235:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 236:
+Kode:     def get(self) -> bool:
+Penjelasan: Mendefinisikan fungsi `get` dengan parameter: self dan tipe kembalian `bool`.
+
+Line 237:
+Kode:         return self._value
+Penjelasan: Mengembalikan hasil ekspresi `self._value` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `get`, baris 236-237): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 238:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 239:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 240:
+Kode: class ScrollableFrame(tk.Frame):
+Penjelasan: Mendefinisikan class `ScrollableFrame` turunan tk.Frame. Tujuan: Area halaman yang bisa digulir vertikal; scrollbar hanya tampil bila perlu.
+
+Line 241:
+Kode:     """Area halaman yang bisa digulir vertikal; scrollbar hanya tampil bila perlu."""
+Penjelasan: Bagian docstring `ScrollableFrame`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 242:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 243:
+Kode:     def __init__(self, parent: tk.Misc, bg: str = BG) -> None:
+Penjelasan: Mendefinisikan fungsi `__init__` dengan parameter: self, parent: tk.Misc, bg: str=BG dan tipe kembalian `None`.
+
+Line 244:
+Kode:         super().__init__(parent, bg=bg)
+Penjelasan: Memanggil `super().__init__(parent, bg=bg)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 245:
+Kode:         self.canvas = tk.Canvas(self, bg=bg, highlightthickness=0, bd=0)
+Penjelasan: Menetapkan variabel `self.canvas` dengan nilai `tk.Canvas(self, bg=bg, highlightthickness=0, bd=0)`.
+
+Line 246:
+Kode:         self.vbar = ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)
+Penjelasan: Menetapkan variabel `self.vbar` dengan nilai `ttk.Scrollbar(self, orient="vertical", command=self.canvas.yview)`.
+
+Line 247:
+Kode:         self.canvas.configure(yscrollcommand=self._on_scroll)
+Penjelasan: Memanggil `self.canvas.configure(yscrollcommand=self._on_scroll)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 248:
+Kode:         self.canvas.grid(row=0, column=0, sticky="nsew")
+Penjelasan: Memanggil `self.canvas.grid(row=0, column=0, sticky="nsew")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 249:
+Kode:         self.grid_rowconfigure(0, weight=1)
+Penjelasan: Memanggil `self.grid_rowconfigure(0, weight=1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 250:
+Kode:         self.grid_columnconfigure(0, weight=1)
+Penjelasan: Memanggil `self.grid_columnconfigure(0, weight=1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 251:
+Kode:         self.inner = tk.Frame(self.canvas, bg=bg)
+Penjelasan: Menetapkan variabel `self.inner` dengan nilai `tk.Frame(self.canvas, bg=bg)`.
+
+Line 252:
+Kode:         self._window = self.canvas.create_window((0, 0), window=self.inner, anchor="nw")
+Penjelasan: Menetapkan variabel `self._window` dengan nilai `self.canvas.create_window((0, 0), window=self.inner, anchor="nw")`.
+
+Line 253:
+Kode:         self._vbar_shown = False
+Penjelasan: Menetapkan variabel `self._vbar_shown` dengan nilai `False`.
+
+Line 254:
+Kode:         self.inner.bind("<Configure>", self._on_inner)
+Penjelasan: Memanggil `self.inner.bind("<Configure>", self._on_inner)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 255:
+Kode:         self.canvas.bind("<Configure>", self._on_canvas)
+Penjelasan: Memanggil `self.canvas.bind("<Configure>", self._on_canvas)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `__init__`, baris 243-255): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 256:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 257:
+Kode:     def _on_inner(self, _event: "tk.Event") -> None:
+Penjelasan: Mendefinisikan fungsi `_on_inner` dengan parameter: self, _event: 'tk.Event' dan tipe kembalian `None`.
+
+Line 258:
+Kode:         self.canvas.configure(scrollregion=self.canvas.bbox("all"))
+Penjelasan: Memanggil `self.canvas.configure(scrollregion=self.canvas.bbox("all"))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_on_inner`, baris 257-258): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 259:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 260:
+Kode:     def _on_canvas(self, event: "tk.Event") -> None:
+Penjelasan: Mendefinisikan fungsi `_on_canvas` dengan parameter: self, event: 'tk.Event' dan tipe kembalian `None`.
+
+Line 261:
+Kode:         self.canvas.itemconfigure(self._window, width=event.width)
+Penjelasan: Memanggil `self.canvas.itemconfigure(self._window, width=event.width)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 262:
+Kode:         self._sync_scrollbar()
+Penjelasan: Memanggil `self._sync_scrollbar()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_on_canvas`, baris 260-262): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 263:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 264:
+Kode:     def _on_scroll(self, first: float, last: float) -> None:
+Penjelasan: Mendefinisikan fungsi `_on_scroll` dengan parameter: self, first: float, last: float dan tipe kembalian `None`.
+
+Line 265:
+Kode:         self.vbar.set(first, last)
+Penjelasan: Memanggil `self.vbar.set(first, last)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 266:
+Kode:         self._sync_scrollbar()
+Penjelasan: Memanggil `self._sync_scrollbar()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_on_scroll`, baris 264-266): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 267:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 268:
+Kode:     def _sync_scrollbar(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_sync_scrollbar` dengan parameter: self dan tipe kembalian `None`. Tujuan: Menampilkan scrollbar hanya ketika isi lebih tinggi dari viewport.
+
+Line 269:
+Kode:         """Menampilkan scrollbar hanya ketika isi lebih tinggi dari viewport."""
+Penjelasan: Bagian docstring `_sync_scrollbar`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 270:
+Kode:         needed = self.inner.winfo_reqheight() > self.canvas.winfo_height() + 2
+Penjelasan: Menetapkan variabel `needed` dengan nilai `self.inner.winfo_reqheight() > self.canvas.winfo_height() + 2`.
+
+Line 271:
+Kode:         if needed and not self._vbar_shown:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `needed and not self._vbar_shown` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 272:
+Kode:             self.vbar.grid(row=0, column=1, sticky="ns")
+Penjelasan: Memanggil `self.vbar.grid(row=0, column=1, sticky="ns")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 273:
+Kode:             self._vbar_shown = True
+Penjelasan: Menetapkan variabel `self._vbar_shown` dengan nilai `True`.
+
+Line 274:
+Kode:         elif not needed and self._vbar_shown:
+Penjelasan: Percabangan alternatif (elif): blok di bawahnya hanya dijalankan jika kondisi `not needed and self._vbar_shown` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 275:
+Kode:             self.vbar.grid_remove()
+Penjelasan: Memanggil `self.vbar.grid_remove()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 276:
+Kode:             self._vbar_shown = False
+Penjelasan: Menetapkan variabel `self._vbar_shown` dengan nilai `False`.
+
+Line 277:
+Kode:             self.canvas.yview_moveto(0)
+Penjelasan: Memanggil `self.canvas.yview_moveto(0)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_sync_scrollbar`, baris 268-277): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Menampilkan scrollbar hanya ketika isi lebih tinggi dari viewport.
+
+Line 278:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 279:
+Kode:     def scroll(self, units: int) -> None:
+Penjelasan: Mendefinisikan fungsi `scroll` dengan parameter: self, units: int dan tipe kembalian `None`.
+
+Line 280:
+Kode:         self.canvas.yview_scroll(units, "units")
+Penjelasan: Memanggil `self.canvas.yview_scroll(units, "units")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `scroll`, baris 279-280): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 281:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 282:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 283:
+Kode: class Card(tk.Frame):
+Penjelasan: Mendefinisikan class `Card` turunan tk.Frame. Tujuan: Kartu panel dengan judul dan isi.
+
+Line 284:
+Kode:     """Kartu panel dengan judul dan isi."""
+Penjelasan: Bagian docstring `Card`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 285:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 286:
+Kode:     def __init__(self, parent: tk.Misc, title: str = "", subtitle: str = "",
+Penjelasan: Mendefinisikan fungsi `__init__` dengan parameter: self, parent: tk.Misc, title: str='', subtitle: str='', accent: str=BORDER dan tipe kembalian `None`.
+
+Line 287:
+Kode:                  accent: str = BORDER) -> None:
+Penjelasan: Lanjutan header yang dimulai pada baris 286: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 288:
+Kode:         super().__init__(parent, bg=PANEL, highlightbackground=accent, highlightthickness=1, bd=0)
+Penjelasan: Memanggil `super().__init__(parent, bg=PANEL, highlightbackground=accent, highlightthickness=1, bd=0)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 289:
+Kode:         self.body = tk.Frame(self, bg=PANEL)
+Penjelasan: Menetapkan variabel `self.body` dengan nilai `tk.Frame(self, bg=PANEL)`.
+
+Line 290:
+Kode:         self.body.pack(fill="both", expand=True, padx=16, pady=14)
+Penjelasan: Memanggil `self.body.pack(fill="both", expand=True, padx=16, pady=14)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 291:
+Kode:         if title:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `title` bernilai True.
+
+Line 292:
+Kode:             head = tk.Frame(self.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `head` dengan nilai `tk.Frame(self.body, bg=PANEL)`.
+
+Line 293:
+Kode:             head.pack(fill="x", anchor="w")
+Penjelasan: Memanggil `head.pack(fill="x", anchor="w")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 294:
+Kode:             tk.Label(head, text=title.upper(), bg=PANEL, fg=MUTED,
+Penjelasan: Memanggil `tk.Label(head, text=title.upper(), bg=PANEL, fg=MUTED, font=FONTS["caption"]).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 295:
+Kode:                      font=FONTS["caption"]).pack(side="left")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 294 (`tk.Label(head, text=title.upper(), bg=PANEL, fg=MUTED,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 296:
+Kode:         if subtitle:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `subtitle` bernilai True.
+
+Line 297:
+Kode:             wrap_paragraph(tk.Label(self.body, text=subtitle, bg=PANEL, fg=DIM,
+Penjelasan: Memanggil `wrap_paragraph(tk.Label(self.body, text=subtitle, bg=PANEL, fg=DIM, font=FONTS["small"], justify="left", an...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 298:
+Kode:                                     font=FONTS["small"], justify="left", anchor="w"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 297 (`wrap_paragraph(tk.Label(self.body, text=subtitle, bg=PANE...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 299:
+Kode:                            self.body).pack(fill="x", pady=(4, 10))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 297 (`wrap_paragraph(tk.Label(self.body, text=subtitle, bg=PANE...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 300:
+Kode:         elif title:
+Penjelasan: Percabangan alternatif (elif): blok di bawahnya hanya dijalankan jika kondisi `title` bernilai True.
+
+Line 301:
+Kode:             tk.Frame(self.body, bg=PANEL, height=10).pack(fill="x")
+Penjelasan: Memanggil `tk.Frame(self.body, bg=PANEL, height=10).pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `__init__`, baris 286-301): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 302:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 303:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 304:
+Kode: class SmartHomeApp:
+Penjelasan: Mendefinisikan class `SmartHomeApp`. Tujuan: Jendela utama: navigasi tiga halaman + sinkronisasi dengan SmartHome.
+
+Line 305:
+Kode:     """Jendela utama: navigasi tiga halaman + sinkronisasi dengan SmartHome."""
+Penjelasan: Bagian docstring `SmartHomeApp`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 306:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 307:
+Kode:     def __init__(self, root: tk.Tk) -> None:
+Penjelasan: Mendefinisikan fungsi `__init__` dengan parameter: self, root: tk.Tk dan tipe kembalian `None`.
+
+Line 308:
+Kode:         self.root = root
+Penjelasan: Menetapkan variabel `self.root` dengan nilai `root`.
+
+Line 309:
+Kode:         self.home = self._new_home()
+Penjelasan: Menetapkan variabel `self.home` dengan nilai `self._new_home()`.
+
+Line 310:
+Kode:         self.events: deque = deque(maxlen=60)
+Penjelasan: Mendeklarasikan variabel `self.events` bertipe `deque` dengan nilai awal `deque(maxlen=60)`.
+
+Line 311:
+Kode:         self._active_page = "dashboard"
+Penjelasan: Menetapkan variabel `self._active_page` dengan nilai `"dashboard"`.
+
+Line 312:
+Kode:         self._suppress = False
+Penjelasan: Menetapkan variabel `self._suppress` dengan nilai `False`.
+
+Line 313:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 314:
+Kode:         root.title("Smart Home Automation — Simulasi Aljabar Boolean")
+Penjelasan: Memanggil `root.title("Smart Home Automation — Simulasi Aljabar Boolean")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 315:
+Kode:         root.configure(bg=BG)
+Penjelasan: Memanggil `root.configure(bg=BG)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 316:
+Kode:         root.geometry("1180x780")
+Penjelasan: Memanggil `root.geometry("1180x780")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 317:
+Kode:         root.minsize(1040, 660)
+Penjelasan: Memanggil `root.minsize(1040, 660)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 318:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 319:
+Kode:         init_fonts(root)
+Penjelasan: Memanggil `init_fonts(root)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 320:
+Kode:         setup_styles(root)
+Penjelasan: Memanggil `setup_styles(root)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 321:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 322:
+Kode:         self._build_shell()
+Penjelasan: Memanggil `self._build_shell()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 323:
+Kode:         self._build_dashboard()
+Penjelasan: Memanggil `self._build_dashboard()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 324:
+Kode:         self._build_settings()
+Penjelasan: Memanggil `self._build_settings()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 325:
+Kode:         self._build_logic()
+Penjelasan: Memanggil `self._build_logic()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 326:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 327:
+Kode:         self._log("Sesi GUI dimulai. Konfigurasi dimuat dari data/config.json.")
+Penjelasan: Memanggil `self._log("Sesi GUI dimulai. Konfigurasi dimuat dari data/config.json.")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 328:
+Kode:         self.refresh_all()
+Penjelasan: Memanggil `self.refresh_all()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 329:
+Kode:         self.show_page("dashboard")
+Penjelasan: Memanggil `self.show_page("dashboard")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `__init__`, baris 307-329): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 330:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 331:
+Kode:     # -- state -------------------------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 332:
+Kode:     def _new_home(self) -> SmartHome:
+Penjelasan: Mendefinisikan fungsi `_new_home` dengan parameter: self dan tipe kembalian `SmartHome`. Tujuan: Membangun SmartHome baru dari konfigurasi tersimpan (fallback: default).
+
+Line 333:
+Kode:         """Membangun SmartHome baru dari konfigurasi tersimpan (fallback: default)."""
+Penjelasan: Bagian docstring `_new_home`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 334:
+Kode:         try:
+Penjelasan: Awal blok try: kode di bawahnya dijalankan dan kesalahan yang mungkin muncul ditangkap oleh blok except. Exception handling: menangani atau melaporkan kesalahan agar program tidak berhenti mendadak.
+
+Line 335:
+Kode:             config = load_config()
+Penjelasan: Menetapkan variabel `config` dengan nilai `load_config()`.
+
+Line 336:
+Kode:         except ValueError as error:
+Penjelasan: Penangkap kesalahan `except ValueError as error:`: dijalankan bila blok try melempar exception yang sesuai, sehingga program tidak berhenti mendadak.
+
+Line 337:
+Kode:             print(f"Peringatan: {error} -- memakai konfigurasi default.")
+Penjelasan: Memanggil `print(f"Peringatan: {error} -- memakai konfigurasi default.")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 338:
+Kode:             config = default_config()
+Penjelasan: Menetapkan variabel `config` dengan nilai `default_config()`.
+
+Line 339:
+Kode:         return SmartHome(config)
+Penjelasan: Mengembalikan hasil ekspresi `SmartHome(config)` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_new_home`, baris 332-339): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Membangun SmartHome baru dari konfigurasi tersimpan (fallback: default).
+
+Line 340:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 341:
+Kode:     def _log(self, message: str) -> None:
+Penjelasan: Mendefinisikan fungsi `_log` dengan parameter: self, message: str dan tipe kembalian `None`.
+
+Line 342:
+Kode:         self.events.appendleft((datetime.now().strftime("%H:%M:%S"), message))
+Penjelasan: Memanggil `self.events.appendleft((datetime.now().strftime("%H:%M:%S"), message))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_log`, baris 341-342): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 343:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 344:
+Kode:     def _apply(self, action: Callable[[], Optional[str]]) -> None:
+Penjelasan: Mendefinisikan fungsi `_apply` dengan parameter: self, action: Callable[[], Optional[str]] dan tipe kembalian `None`. Tujuan: Menjalankan perubahan state lewat API simulasi, lalu menyegarkan UI.
+
+Line 345:
+Kode:         """Menjalankan perubahan state lewat API simulasi, lalu menyegarkan UI."""
+Penjelasan: Bagian docstring `_apply`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 346:
+Kode:         self._suppress = True
+Penjelasan: Menetapkan variabel `self._suppress` dengan nilai `True`.
+
+Line 347:
+Kode:         try:
+Penjelasan: Awal blok try: kode di bawahnya dijalankan dan kesalahan yang mungkin muncul ditangkap oleh blok except. Exception handling: menangani atau melaporkan kesalahan agar program tidak berhenti mendadak.
+
+Line 348:
+Kode:             note = action()
+Penjelasan: Menetapkan variabel `note` dengan nilai `action()`.
+
+Line 349:
+Kode:         finally:
+Penjelasan: Blok finally: selalu dijalankan setelah try/except.
+
+Line 350:
+Kode:             self._suppress = False
+Penjelasan: Menetapkan variabel `self._suppress` dengan nilai `False`.
+
+Line 351:
+Kode:         messages = self.home.refresh()
+Penjelasan: Menetapkan variabel `messages` dengan nilai `self.home.refresh()`.
+
+Line 352:
+Kode:         if note:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `note` bernilai True.
+
+Line 353:
+Kode:             self._log(note)
+Penjelasan: Memanggil `self._log(note)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 354:
+Kode:         for message in messages:
+Penjelasan: Perulangan for: variabel `message` mengambil tiap elemen dari `messages`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 355:
+Kode:             self._log(message)
+Penjelasan: Memanggil `self._log(message)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 356:
+Kode:         self.refresh_all()
+Penjelasan: Memanggil `self.refresh_all()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_apply`, baris 344-356): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Menjalankan perubahan state lewat API simulasi, lalu menyegarkan UI.
+
+Line 357:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 358:
+Kode:     # -- kerangka: sidebar + area halaman ----------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 359:
+Kode:     def _build_shell(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_build_shell` dengan parameter: self dan tipe kembalian `None`.
+
+Line 360:
+Kode:         self.root.grid_rowconfigure(0, weight=1)
+Penjelasan: Memanggil `self.root.grid_rowconfigure(0, weight=1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 361:
+Kode:         self.root.grid_columnconfigure(1, weight=1)
+Penjelasan: Memanggil `self.root.grid_columnconfigure(1, weight=1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 362:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 363:
+Kode:         sidebar = tk.Frame(self.root, bg=PANEL, width=214)
+Penjelasan: Menetapkan variabel `sidebar` dengan nilai `tk.Frame(self.root, bg=PANEL, width=214)`.
+
+Line 364:
+Kode:         sidebar.grid(row=0, column=0, sticky="ns")
+Penjelasan: Memanggil `sidebar.grid(row=0, column=0, sticky="ns")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 365:
+Kode:         sidebar.grid_propagate(False)
+Penjelasan: Memanggil `sidebar.grid_propagate(False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 366:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 367:
+Kode:         brand = tk.Frame(sidebar, bg=PANEL)
+Penjelasan: Menetapkan variabel `brand` dengan nilai `tk.Frame(sidebar, bg=PANEL)`.
+
+Line 368:
+Kode:         brand.pack(fill="x", padx=18, pady=(20, 6))
+Penjelasan: Memanggil `brand.pack(fill="x", padx=18, pady=(20, 6))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 369:
+Kode:         tk.Label(brand, text="SMART HOME", bg=PANEL, fg=TEXT, font=FONTS["nav"]).pack(anchor="w")
+Penjelasan: Memanggil `tk.Label(brand, text="SMART HOME", bg=PANEL, fg=TEXT, font=FONTS["nav"]).pack(anchor="w")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 370:
+Kode:         tk.Label(brand, text="Simulasi Aljabar Boolean", bg=PANEL, fg=DIM,
+Penjelasan: Memanggil `tk.Label(brand, text="Simulasi Aljabar Boolean", bg=PANEL, fg=DIM, font=FONTS["small"]).pack(anchor="w")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 371:
+Kode:                  font=FONTS["small"]).pack(anchor="w")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 370 (`tk.Label(brand, text="Simulasi Aljabar Boolean", bg=PANEL...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 372:
+Kode:         tk.Frame(sidebar, bg=BORDER, height=1).pack(fill="x", padx=14, pady=(14, 12))
+Penjelasan: Memanggil `tk.Frame(sidebar, bg=BORDER, height=1).pack(fill="x", padx=14, pady=(14, 12))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 373:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 374:
+Kode:         self.nav_items: Dict[str, Tuple[tk.Frame, tk.Frame, tk.Label]] = {}
+Penjelasan: Mendeklarasikan variabel `self.nav_items` bertipe `Dict[str, Tuple[tk.Frame, tk.Frame, tk.Label]]` dengan nilai awal `{}`.
+
+Line 375:
+Kode:         for key, label in PAGES:
+Penjelasan: Perulangan for: variabel `(key, label)` mengambil tiap elemen dari `PAGES`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 376:
+Kode:             item = tk.Frame(sidebar, bg=PANEL, cursor="hand2")
+Penjelasan: Menetapkan variabel `item` dengan nilai `tk.Frame(sidebar, bg=PANEL, cursor="hand2")`.
+
+Line 377:
+Kode:             item.pack(fill="x", padx=8, pady=2)
+Penjelasan: Memanggil `item.pack(fill="x", padx=8, pady=2)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 378:
+Kode:             bar = tk.Frame(item, bg=PANEL, width=3)
+Penjelasan: Menetapkan variabel `bar` dengan nilai `tk.Frame(item, bg=PANEL, width=3)`.
+
+Line 379:
+Kode:             bar.pack(side="left", fill="y")
+Penjelasan: Memanggil `bar.pack(side="left", fill="y")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 380:
+Kode:             text = tk.Label(item, text=label, bg=PANEL, fg=MUTED, font=FONTS["body"],
+Penjelasan: Menetapkan variabel `text` dengan nilai `tk.Label(item, text=label, bg=PANEL, fg=MUTED, font=FONTS["body"], anchor="w", padx=12, pady=9)`.
+
+Line 381:
+Kode:                             anchor="w", padx=12, pady=9)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 380 (`text = tk.Label(item, text=label, bg=PANEL, fg=MUTED, fon...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 382:
+Kode:             text.pack(side="left", fill="x", expand=True)
+Penjelasan: Memanggil `text.pack(side="left", fill="x", expand=True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 383:
+Kode:             for widget in (item, text, bar):
+Penjelasan: Perulangan for: variabel `widget` mengambil tiap elemen dari `(item, text, bar)`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 384:
+Kode:                 widget.bind("<Button-1>", lambda _e, k=key: self.show_page(k))
+Penjelasan: Memanggil `widget.bind("<Button-1>", lambda _e, k=key: self.show_page(k))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 385:
+Kode:             self.nav_items[key] = (item, bar, text)
+Penjelasan: Menetapkan variabel `self.nav_items[key]` dengan nilai `(item, bar, text)`.
+
+Line 386:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 387:
+Kode:         footer = tk.Frame(sidebar, bg=PANEL)
+Penjelasan: Menetapkan variabel `footer` dengan nilai `tk.Frame(sidebar, bg=PANEL)`.
+
+Line 388:
+Kode:         footer.pack(side="bottom", fill="x", padx=16, pady=14)
+Penjelasan: Memanggil `footer.pack(side="bottom", fill="x", padx=16, pady=14)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 389:
+Kode:         tk.Frame(footer, bg=BORDER, height=1).pack(fill="x", pady=(0, 10))
+Penjelasan: Memanggil `tk.Frame(footer, bg=BORDER, height=1).pack(fill="x", pady=(0, 10))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 390:
+Kode:         self.footer_state = tk.Label(footer, text="", bg=PANEL, fg=DIM, font=FONTS["small"],
+Penjelasan: Menetapkan variabel `self.footer_state` dengan nilai `tk.Label(footer, text="", bg=PANEL, fg=DIM, font=FONTS["small"], justify="left", anchor="w", wraplength=180)`.
+
+Line 391:
+Kode:                                      justify="left", anchor="w", wraplength=180)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 390 (`self.footer_state = tk.Label(footer, text="", bg=PANEL, f...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 392:
+Kode:         self.footer_state.pack(fill="x")
+Penjelasan: Memanggil `self.footer_state.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 393:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 394:
+Kode:         self.content = tk.Frame(self.root, bg=BG)
+Penjelasan: Menetapkan variabel `self.content` dengan nilai `tk.Frame(self.root, bg=BG)`.
+
+Line 395:
+Kode:         self.content.grid(row=0, column=1, sticky="nsew")
+Penjelasan: Memanggil `self.content.grid(row=0, column=1, sticky="nsew")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 396:
+Kode:         self.content.grid_rowconfigure(0, weight=1)
+Penjelasan: Memanggil `self.content.grid_rowconfigure(0, weight=1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 397:
+Kode:         self.content.grid_columnconfigure(0, weight=1)
+Penjelasan: Memanggil `self.content.grid_columnconfigure(0, weight=1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 398:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 399:
+Kode:         self.pages: Dict[str, ScrollableFrame] = {}
+Penjelasan: Mendeklarasikan variabel `self.pages` bertipe `Dict[str, ScrollableFrame]` dengan nilai awal `{}`.
+
+Line 400:
+Kode:         for key, _label in PAGES:
+Penjelasan: Perulangan for: variabel `(key, _label)` mengambil tiap elemen dari `PAGES`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 401:
+Kode:             page = ScrollableFrame(self.content)
+Penjelasan: Menetapkan variabel `page` dengan nilai `ScrollableFrame(self.content)`.
+
+Line 402:
+Kode:             page.grid(row=0, column=0, sticky="nsew")
+Penjelasan: Memanggil `page.grid(row=0, column=0, sticky="nsew")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 403:
+Kode:             self.pages[key] = page
+Penjelasan: Menetapkan variabel `self.pages[key]` dengan nilai `page`.
+
+Line 404:
+Kode:         self.root.bind_all("<Button-4>", lambda _e: self.pages[self._active_page].scroll(-2))
+Penjelasan: Memanggil `self.root.bind_all("<Button-4>", lambda _e: self.pages[self._active_page].scroll(-2))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 405:
+Kode:         self.root.bind_all("<Button-5>", lambda _e: self.pages[self._active_page].scroll(2))
+Penjelasan: Memanggil `self.root.bind_all("<Button-5>", lambda _e: self.pages[self._active_page].scroll(2))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_build_shell`, baris 359-405): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 406:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 407:
+Kode:     def show_page(self, key: str) -> None:
+Penjelasan: Mendefinisikan fungsi `show_page` dengan parameter: self, key: str dan tipe kembalian `None`. Tujuan: Menampilkan satu halaman dan menandai navigasi yang aktif.
+
+Line 408:
+Kode:         """Menampilkan satu halaman dan menandai navigasi yang aktif."""
+Penjelasan: Bagian docstring `show_page`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 409:
+Kode:         self._active_page = key
+Penjelasan: Menetapkan variabel `self._active_page` dengan nilai `key`.
+
+Line 410:
+Kode:         self.pages[key].tkraise()
+Penjelasan: Memanggil `self.pages[key].tkraise()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 411:
+Kode:         for name, (item, bar, label) in self.nav_items.items():
+Penjelasan: Perulangan for: variabel `(name, (item, bar, label))` mengambil tiap elemen dari `self.nav_items.items()`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 412:
+Kode:             active = name == key
+Penjelasan: Menetapkan variabel `active` dengan nilai `name == key`.
+
+Line 413:
+Kode:             bar.configure(bg=ACCENT if active else PANEL)
+Penjelasan: Memanggil `bar.configure(bg=ACCENT if active else PANEL)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 414:
+Kode:             label.configure(fg=TEXT if active else MUTED,
+Penjelasan: Memanggil `label.configure(fg=TEXT if active else MUTED, bg=PANEL_ALT if active else PANEL)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 415:
+Kode:                             bg=PANEL_ALT if active else PANEL)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 414 (`label.configure(fg=TEXT if active else MUTED,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 416:
+Kode:             item.configure(bg=PANEL_ALT if active else PANEL)
+Penjelasan: Memanggil `item.configure(bg=PANEL_ALT if active else PANEL)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 417:
+Kode:         self.refresh_all()
+Penjelasan: Memanggil `self.refresh_all()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `show_page`, baris 407-417): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Menampilkan satu halaman dan menandai navigasi yang aktif.
+
+Line 418:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 419:
+Kode:     # -- PAGE 1: DASHBOARD --------------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 420:
+Kode:     def _page_header(self, parent: tk.Misc, title: str, subtitle: str) -> tk.Frame:
+Penjelasan: Mendefinisikan fungsi `_page_header` dengan parameter: self, parent: tk.Misc, title: str, subtitle: str dan tipe kembalian `tk.Frame`.
+
+Line 421:
+Kode:         head = tk.Frame(parent, bg=BG)
+Penjelasan: Menetapkan variabel `head` dengan nilai `tk.Frame(parent, bg=BG)`.
+
+Line 422:
+Kode:         head.pack(fill="x", pady=(0, 16))
+Penjelasan: Memanggil `head.pack(fill="x", pady=(0, 16))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 423:
+Kode:         tk.Label(head, text=title, bg=BG, fg=TEXT, font=FONTS["title"]).pack(anchor="w")
+Penjelasan: Memanggil `tk.Label(head, text=title, bg=BG, fg=TEXT, font=FONTS["title"]).pack(anchor="w")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 424:
+Kode:         wrap_paragraph(tk.Label(head, text=subtitle, bg=BG, fg=MUTED, font=FONTS["small"],
+Penjelasan: Memanggil `wrap_paragraph(tk.Label(head, text=subtitle, bg=BG, fg=MUTED, font=FONTS["small"], anchor="w", justify="lef...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 425:
+Kode:                                 anchor="w", justify="left"), head).pack(anchor="w", pady=(2, 0))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 424 (`wrap_paragraph(tk.Label(head, text=subtitle, bg=BG, fg=MU...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 426:
+Kode:         return head
+Penjelasan: Mengembalikan hasil ekspresi `head` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_page_header`, baris 420-426): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 427:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 428:
+Kode:     def _build_dashboard(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_build_dashboard` dengan parameter: self dan tipe kembalian `None`.
+
+Line 429:
+Kode:         root = self.pages["dashboard"].inner
+Penjelasan: Menetapkan variabel `root` dengan nilai `self.pages["dashboard"].inner`.
+
+Line 430:
+Kode:         wrap = tk.Frame(root, bg=BG)
+Penjelasan: Menetapkan variabel `wrap` dengan nilai `tk.Frame(root, bg=BG)`.
+
+Line 431:
+Kode:         wrap.pack(fill="both", expand=True, padx=24, pady=22)
+Penjelasan: Memanggil `wrap.pack(fill="both", expand=True, padx=24, pady=22)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 432:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 433:
+Kode:         head = self._page_header(wrap, "Dashboard", "Ringkasan kondisi simulasi rumah saat ini.")
+Penjelasan: Menetapkan variabel `head` dengan nilai `self._page_header(wrap, "Dashboard", "Ringkasan kondisi simulasi rumah saat ini.")`.
+
+Line 434:
+Kode:         self.dash_stamp = tk.Label(head, text="", bg=BG, fg=DIM, font=FONTS["small"])
+Penjelasan: Menetapkan variabel `self.dash_stamp` dengan nilai `tk.Label(head, text="", bg=BG, fg=DIM, font=FONTS["small"])`.
+
+Line 435:
+Kode:         self.dash_stamp.place(relx=1.0, rely=0.0, anchor="ne")
+Penjelasan: Memanggil `self.dash_stamp.place(relx=1.0, rely=0.0, anchor="ne")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 436:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 437:
+Kode:         cards = tk.Frame(wrap, bg=BG)
+Penjelasan: Menetapkan variabel `cards` dengan nilai `tk.Frame(wrap, bg=BG)`.
+
+Line 438:
+Kode:         cards.pack(fill="x")
+Penjelasan: Memanggil `cards.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 439:
+Kode:         for index in range(4):
+Penjelasan: Perulangan for: variabel `index` mengambil tiap elemen dari `range(4)`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 440:
+Kode:             cards.grid_columnconfigure(index, weight=1, uniform="stat")
+Penjelasan: Memanggil `cards.grid_columnconfigure(index, weight=1, uniform="stat")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 441:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 442:
+Kode:         self.stat: Dict[str, Tuple[tk.Label, tk.Label, tk.Frame]] = {}
+Penjelasan: Mendeklarasikan variabel `self.stat` bertipe `Dict[str, Tuple[tk.Label, tk.Label, tk.Frame]]` dengan nilai awal `{}`.
+
+Line 443:
+Kode:         specs = [
+Penjelasan: Menetapkan variabel `specs` dengan nilai `[ ("security", "Keamanan"), ("lighting", "Pencahayaan"), ("devices", "Perangkat aktif"), ("energy", "Energi...`.
+
+Line 444:
+Kode:             ("security", "Keamanan"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 443 (`specs = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 445:
+Kode:             ("lighting", "Pencahayaan"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 443 (`specs = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 446:
+Kode:             ("devices", "Perangkat aktif"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 443 (`specs = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 447:
+Kode:             ("energy", "Energi (simulasi)"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 443 (`specs = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 448:
+Kode:         ]
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 443 (`specs = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 449:
+Kode:         for index, (key, title) in enumerate(specs):
+Penjelasan: Perulangan for: variabel `(index, (key, title))` mengambil tiap elemen dari `enumerate(specs)`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 450:
+Kode:             card = tk.Frame(cards, bg=PANEL, highlightbackground=BORDER, highlightthickness=1)
+Penjelasan: Menetapkan variabel `card` dengan nilai `tk.Frame(cards, bg=PANEL, highlightbackground=BORDER, highlightthickness=1)`.
+
+Line 451:
+Kode:             card.grid(row=0, column=index, sticky="nsew", padx=(0 if index == 0 else 6, 0))
+Penjelasan: Memanggil `card.grid(row=0, column=index, sticky="nsew", padx=(0 if index == 0 else 6, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 452:
+Kode:             inner = tk.Frame(card, bg=PANEL)
+Penjelasan: Menetapkan variabel `inner` dengan nilai `tk.Frame(card, bg=PANEL)`.
+
+Line 453:
+Kode:             inner.pack(fill="both", expand=True, padx=14, pady=12)
+Penjelasan: Memanggil `inner.pack(fill="both", expand=True, padx=14, pady=12)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 454:
+Kode:             tk.Label(inner, text=title.upper(), bg=PANEL, fg=MUTED,
+Penjelasan: Memanggil `tk.Label(inner, text=title.upper(), bg=PANEL, fg=MUTED, font=FONTS["caption"]).pack(anchor="w")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 455:
+Kode:                      font=FONTS["caption"]).pack(anchor="w")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 454 (`tk.Label(inner, text=title.upper(), bg=PANEL, fg=MUTED,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 456:
+Kode:             value = tk.Label(inner, text="—", bg=PANEL, fg=TEXT, font=FONTS["value"])
+Penjelasan: Menetapkan variabel `value` dengan nilai `tk.Label(inner, text="—", bg=PANEL, fg=TEXT, font=FONTS["value"])`.
+
+Line 457:
+Kode:             value.pack(anchor="w", pady=(6, 2))
+Penjelasan: Memanggil `value.pack(anchor="w", pady=(6, 2))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 458:
+Kode:             detail = wrap_paragraph(tk.Label(inner, text="", bg=PANEL, fg=DIM,
+Penjelasan: Menetapkan variabel `detail` dengan nilai `wrap_paragraph(tk.Label(inner, text="", bg=PANEL, fg=DIM, font=FONTS["small"], anchor="w", justify="left"),...`.
+
+Line 459:
+Kode:                                              font=FONTS["small"], anchor="w", justify="left"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 458 (`detail = wrap_paragraph(tk.Label(inner, text="", bg=PANEL...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 460:
+Kode:                                     inner)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 458 (`detail = wrap_paragraph(tk.Label(inner, text="", bg=PANEL...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 461:
+Kode:             detail.pack(anchor="w", fill="x")
+Penjelasan: Memanggil `detail.pack(anchor="w", fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 462:
+Kode:             self.stat[key] = (value, detail, card)
+Penjelasan: Menetapkan variabel `self.stat[key]` dengan nilai `(value, detail, card)`.
+
+Line 463:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 464:
+Kode:         mid = tk.Frame(wrap, bg=BG)
+Penjelasan: Menetapkan variabel `mid` dengan nilai `tk.Frame(wrap, bg=BG)`.
+
+Line 465:
+Kode:         mid.pack(fill="both", expand=True, pady=(16, 0))
+Penjelasan: Memanggil `mid.pack(fill="both", expand=True, pady=(16, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 466:
+Kode:         mid.grid_columnconfigure(0, weight=1, uniform="mid")
+Penjelasan: Memanggil `mid.grid_columnconfigure(0, weight=1, uniform="mid")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 467:
+Kode:         mid.grid_columnconfigure(1, weight=1, uniform="mid")
+Penjelasan: Memanggil `mid.grid_columnconfigure(1, weight=1, uniform="mid")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 468:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 469:
+Kode:         sensor_card = Card(mid, "Status Sensor", "Sensor yang benar-benar ada pada simulasi.")
+Penjelasan: Menetapkan variabel `sensor_card` dengan nilai `Card(mid, "Status Sensor", "Sensor yang benar-benar ada pada simulasi.")`.
+
+Line 470:
+Kode:         sensor_card.grid(row=0, column=0, sticky="nsew", padx=(0, 6))
+Penjelasan: Memanggil `sensor_card.grid(row=0, column=0, sticky="nsew", padx=(0, 6))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 471:
+Kode:         self.sensor_pills: Dict[str, tk.Label] = {}
+Penjelasan: Mendeklarasikan variabel `self.sensor_pills` bertipe `Dict[str, tk.Label]` dengan nilai awal `{}`.
+
+Line 472:
+Kode:         for field, label, _yes, _no in SENSOR_ROWS:
+Penjelasan: Perulangan for: variabel `(field, label, _yes, _no)` mengambil tiap elemen dari `SENSOR_ROWS`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 473:
+Kode:             row = tk.Frame(sensor_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(sensor_card.body, bg=PANEL)`.
+
+Line 474:
+Kode:             row.pack(fill="x", pady=3)
+Penjelasan: Memanggil `row.pack(fill="x", pady=3)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 475:
+Kode:             text_label(row, label, bg=PANEL, fg=MUTED, font=FONTS["small"]).pack(side="left")
+Penjelasan: Memanggil `text_label(row, label, bg=PANEL, fg=MUTED, font=FONTS["small"]).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 476:
+Kode:             badge = pill(row)
+Penjelasan: Menetapkan variabel `badge` dengan nilai `pill(row)`.
+
+Line 477:
+Kode:             badge.pack(side="right")
+Penjelasan: Memanggil `badge.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 478:
+Kode:             self.sensor_pills[field] = badge
+Penjelasan: Menetapkan variabel `self.sensor_pills[field]` dengan nilai `badge`.
+
+Line 479:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 480:
+Kode:         status_card = Card(mid, "Status Sistem", "Keputusan yang dihitung modul asli.")
+Penjelasan: Menetapkan variabel `status_card` dengan nilai `Card(mid, "Status Sistem", "Keputusan yang dihitung modul asli.")`.
+
+Line 481:
+Kode:         status_card.grid(row=0, column=1, sticky="nsew", padx=(6, 0))
+Penjelasan: Memanggil `status_card.grid(row=0, column=1, sticky="nsew", padx=(6, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 482:
+Kode:         self.status_rows: Dict[str, Tuple[tk.Misc, tk.Misc]] = {}
+Penjelasan: Mendeklarasikan variabel `self.status_rows` bertipe `Dict[str, Tuple[tk.Misc, tk.Misc]]` dengan nilai awal `{}`.
+
+Line 483:
+Kode:         for key, label in (("security", "Keamanan"), ("lighting", "Pencahayaan"),
+Penjelasan: Perulangan for: variabel `(key, label)` mengambil tiap elemen dari `(("security", "Keamanan"), ("lighting", "Pencahayaan"), ("eco", "Hemat energi"), ("system", "Sistem"))`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 484:
+Kode:                            ("eco", "Hemat energi"), ("system", "Sistem")):
+Penjelasan: Lanjutan header yang dimulai pada baris 483: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 485:
+Kode:             row = tk.Frame(status_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(status_card.body, bg=PANEL)`.
+
+Line 486:
+Kode:             row.pack(fill="x", pady=3)
+Penjelasan: Memanggil `row.pack(fill="x", pady=3)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 487:
+Kode:             text_label(row, label, bg=PANEL, fg=MUTED, font=FONTS["small"]).pack(side="left")
+Penjelasan: Memanggil `text_label(row, label, bg=PANEL, fg=MUTED, font=FONTS["small"]).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 488:
+Kode:             badge = pill(row)
+Penjelasan: Menetapkan variabel `badge` dengan nilai `pill(row)`.
+
+Line 489:
+Kode:             badge.pack(side="right")
+Penjelasan: Memanggil `badge.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 490:
+Kode:             self.status_rows[key] = (badge, badge)
+Penjelasan: Menetapkan variabel `self.status_rows[key]` dengan nilai `(badge, badge)`.
+
+Line 491:
+Kode:         self.status_note = wrap_paragraph(text_label(status_card.body, "", bg=PANEL, fg=DIM,
+Penjelasan: Menetapkan variabel `self.status_note` dengan nilai `wrap_paragraph(text_label(status_card.body, "", bg=PANEL, fg=DIM, font=FONTS["small"]), status_card.body)`.
+
+Line 492:
+Kode:                                                     font=FONTS["small"]), status_card.body)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 491 (`self.status_note = wrap_paragraph(text_label(status_card....`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 493:
+Kode:         self.status_note.pack(fill="x", pady=(8, 0))
+Penjelasan: Memanggil `self.status_note.pack(fill="x", pady=(8, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 494:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 495:
+Kode:         activity = Card(wrap, "Aktivitas Terakhir", "Perubahan otomatis dari refresh() simulasi.")
+Penjelasan: Menetapkan variabel `activity` dengan nilai `Card(wrap, "Aktivitas Terakhir", "Perubahan otomatis dari refresh() simulasi.")`.
+
+Line 496:
+Kode:         activity.pack(fill="both", expand=True, pady=(16, 0))
+Penjelasan: Memanggil `activity.pack(fill="both", expand=True, pady=(16, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 497:
+Kode:         self.activity_text = tk.Text(activity.body, height=8, width=1, bg=PANEL_ALT, fg=TEXT,
+Penjelasan: Menetapkan variabel `self.activity_text` dengan nilai `tk.Text(activity.body, height=8, width=1, bg=PANEL_ALT, fg=TEXT, font=FONTS["mono"], bd=0, highlightthickne...`.
+
+Line 498:
+Kode:                                      font=FONTS["mono"], bd=0, highlightthickness=0,
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 497 (`self.activity_text = tk.Text(activity.body, height=8, wid...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 499:
+Kode:                                      padx=10, pady=8, wrap="word")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 497 (`self.activity_text = tk.Text(activity.body, height=8, wid...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 500:
+Kode:         self.activity_text.pack(fill="both", expand=True)
+Penjelasan: Memanggil `self.activity_text.pack(fill="both", expand=True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 501:
+Kode:         self.activity_text.tag_configure("time", foreground=DIM)
+Penjelasan: Memanggil `self.activity_text.tag_configure("time", foreground=DIM)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 502:
+Kode:         self.activity_text.configure(state="disabled")
+Penjelasan: Memanggil `self.activity_text.configure(state="disabled")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_build_dashboard`, baris 428-502): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 503:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 504:
+Kode:     def update_dashboard(self) -> None:
+Penjelasan: Mendefinisikan fungsi `update_dashboard` dengan parameter: self dan tipe kembalian `None`.
+
+Line 505:
+Kode:         home = self.home
+Penjelasan: Menetapkan variabel `home` dengan nilai `self.home`.
+
+Line 506:
+Kode:         state = home.state
+Penjelasan: Menetapkan variabel `state` dengan nilai `home.state`.
+
+Line 507:
+Kode:         security = evaluate_security(state.security_mode, state.door_open, state.motion_detected)
+Penjelasan: Menetapkan variabel `security` dengan nilai `evaluate_security(state.security_mode, state.door_open, state.motion_detected)`.
+
+Line 508:
+Kode:         lighting = evaluate_lighting(home.mode, state.occupied, state.dark)
+Penjelasan: Menetapkan variabel `lighting` dengan nilai `evaluate_lighting(home.mode, state.occupied, state.dark)`.
+
+Line 509:
+Kode:         active = [d for d in home.manager.devices if d.is_on]
+Penjelasan: Menetapkan variabel `active` dengan nilai `[d for d in home.manager.devices if d.is_on]`.
+
+Line 510:
+Kode:         energy = total_energy_kwh(home.manager)
+Penjelasan: Menetapkan variabel `energy` dengan nilai `total_energy_kwh(home.manager)`.
+
+Line 511:
+Kode:         context = home.context()
+Penjelasan: Menetapkan variabel `context` dengan nilai `home.context()`.
+
+Line 512:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 513:
+Kode:         # Kartu 1: keamanan
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 514:
+Kode:         value, detail, card = self.stat["security"]
+Penjelasan: Menetapkan variabel `(value, detail, card)` dengan nilai `self.stat["security"]`.
+
+Line 515:
+Kode:         if security.alarm_active:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `security.alarm_active` bernilai True.
+
+Line 516:
+Kode:             value.configure(text="ALARM AKTIF", fg=DANGER)
+Penjelasan: Memanggil `value.configure(text="ALARM AKTIF", fg=DANGER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 517:
+Kode:             card.configure(highlightbackground=DANGER)
+Penjelasan: Memanggil `card.configure(highlightbackground=DANGER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 518:
+Kode:         elif state.security_mode:
+Penjelasan: Percabangan alternatif (elif): blok di bawahnya hanya dijalankan jika kondisi `state.security_mode` bernilai True.
+
+Line 519:
+Kode:             value.configure(text="AMAN", fg=OK)
+Penjelasan: Memanggil `value.configure(text="AMAN", fg=OK)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 520:
+Kode:             card.configure(highlightbackground=OK_SOFT)
+Penjelasan: Memanggil `card.configure(highlightbackground=OK_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 521:
+Kode:         else:
+Penjelasan: Cabang else: dijalankan bila semua kondisi if/elif/for di atasnya tidak terpenuhi.
+
+Line 522:
+Kode:             value.configure(text="NONAKTIF", fg=MUTED)
+Penjelasan: Memanggil `value.configure(text="NONAKTIF", fg=MUTED)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 523:
+Kode:             card.configure(highlightbackground=BORDER)
+Penjelasan: Memanggil `card.configure(highlightbackground=BORDER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 524:
+Kode:         detail.configure(text=security.reason)
+Penjelasan: Memanggil `detail.configure(text=security.reason)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 525:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 526:
+Kode:         # Kartu 2: pencahayaan
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 527:
+Kode:         value, detail, card = self.stat["lighting"]
+Penjelasan: Menetapkan variabel `(value, detail, card)` dengan nilai `self.stat["lighting"]`.
+
+Line 528:
+Kode:         value.configure(text="MENYALA" if lighting.lamp_on else "MATI",
+Penjelasan: Memanggil `value.configure(text="MENYALA" if lighting.lamp_on else "MATI", fg=ACCENT if lighting.lamp_on else MUTED)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 529:
+Kode:                         fg=ACCENT if lighting.lamp_on else MUTED)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 528 (`value.configure(text="MENYALA" if lighting.lamp_on else "...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 530:
+Kode:         card.configure(highlightbackground=ACCENT_SOFT if lighting.lamp_on else BORDER)
+Penjelasan: Memanggil `card.configure(highlightbackground=ACCENT_SOFT if lighting.lamp_on else BORDER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 531:
+Kode:         detail.configure(text=f"Mode {home.mode.value} — {lighting.reason}")
+Penjelasan: Memanggil `detail.configure(text=f"Mode {home.mode.value} — {lighting.reason}")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 532:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 533:
+Kode:         # Kartu 3: perangkat aktif
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 534:
+Kode:         value, detail, card = self.stat["devices"]
+Penjelasan: Menetapkan variabel `(value, detail, card)` dengan nilai `self.stat["devices"]`.
+
+Line 535:
+Kode:         total = len(home.manager.devices)
+Penjelasan: Menetapkan variabel `total` dengan nilai `len(home.manager.devices)`.
+
+Line 536:
+Kode:         value.configure(text=f"{len(active)} / {total}", fg=TEXT)
+Penjelasan: Memanggil `value.configure(text=f"{len(active)} / {total}", fg=TEXT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 537:
+Kode:         card.configure(highlightbackground=BORDER)
+Penjelasan: Memanggil `card.configure(highlightbackground=BORDER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 538:
+Kode:         names = ", ".join(d.spec.name for d in active) if active else "Tidak ada perangkat aktif"
+Penjelasan: Menetapkan variabel `names` dengan nilai `", ".join(d.spec.name for d in active) if active else "Tidak ada perangkat aktif"`.
+
+Line 539:
+Kode:         detail.configure(text=names)
+Penjelasan: Memanggil `detail.configure(text=names)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 540:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 541:
+Kode:         # Kartu 4: energi (SIMULASI)
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 542:
+Kode:         value, detail, card = self.stat["energy"]
+Penjelasan: Menetapkan variabel `(value, detail, card)` dengan nilai `self.stat["energy"]`.
+
+Line 543:
+Kode:         value.configure(text=f"{energy:.4f} kWh", fg=TEXT)
+Penjelasan: Memanggil `value.configure(text=f"{energy:.4f} kWh", fg=TEXT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 544:
+Kode:         card.configure(highlightbackground=BORDER)
+Penjelasan: Memanggil `card.configure(highlightbackground=BORDER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 545:
+Kode:         detail.configure(text="Total konsumsi hari simulasi (nilai simulasi, bukan pengukuran listrik).")
+Penjelasan: Memanggil `detail.configure(text="Total konsumsi hari simulasi (nilai simulasi, bukan pengukuran listrik).")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 546:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 547:
+Kode:         # Sensor
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 548:
+Kode:         for field, _label, yes, no in SENSOR_ROWS:
+Penjelasan: Perulangan for: variabel `(field, _label, yes, no)` mengambil tiap elemen dari `SENSOR_ROWS`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 549:
+Kode:             on = getattr(state, field)
+Penjelasan: Menetapkan variabel `on` dengan nilai `getattr(state, field)`.
+
+Line 550:
+Kode:             badge = self.sensor_pills[field]
+Penjelasan: Menetapkan variabel `badge` dengan nilai `self.sensor_pills[field]`.
+
+Line 551:
+Kode:             if on:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `on` bernilai True.
+
+Line 552:
+Kode:                 fg, bg = (WARN, WARN_SOFT) if field in ("door_open", "door_open_redundant",
+Penjelasan: Menetapkan variabel `(fg, bg)` dengan nilai `(WARN, WARN_SOFT) if field in ("door_open", "door_open_redundant", "motion_detected") else (ACCENT, ACCENT_...`.
+
+Line 553:
+Kode:                                                         "motion_detected") else (ACCENT, ACCENT_SOFT)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 552 (`fg, bg = (WARN, WARN_SOFT) if field in ("door_open", "doo...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 554:
+Kode:                 set_pill(badge, yes, fg, bg)
+Penjelasan: Memanggil `set_pill(badge, yes, fg, bg)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 555:
+Kode:             else:
+Penjelasan: Cabang else: dijalankan bila semua kondisi if/elif/for di atasnya tidak terpenuhi.
+
+Line 556:
+Kode:                 set_pill(badge, no, MUTED, NEUTRAL_SOFT)
+Penjelasan: Memanggil `set_pill(badge, no, MUTED, NEUTRAL_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 557:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 558:
+Kode:         # Status sistem
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 559:
+Kode:         sec_pill, _ = self.status_rows["security"]
+Penjelasan: Menetapkan variabel `(sec_pill, _)` dengan nilai `self.status_rows["security"]`.
+
+Line 560:
+Kode:         if security.alarm_active:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `security.alarm_active` bernilai True.
+
+Line 561:
+Kode:             set_pill(sec_pill, "ALARM AKTIF", DANGER, DANGER_SOFT)
+Penjelasan: Memanggil `set_pill(sec_pill, "ALARM AKTIF", DANGER, DANGER_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 562:
+Kode:         elif state.security_mode:
+Penjelasan: Percabangan alternatif (elif): blok di bawahnya hanya dijalankan jika kondisi `state.security_mode` bernilai True.
+
+Line 563:
+Kode:             set_pill(sec_pill, "SECURE", OK, OK_SOFT)
+Penjelasan: Memanggil `set_pill(sec_pill, "SECURE", OK, OK_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 564:
+Kode:         else:
+Penjelasan: Cabang else: dijalankan bila semua kondisi if/elif/for di atasnya tidak terpenuhi.
+
+Line 565:
+Kode:             set_pill(sec_pill, "MODE OFF", MUTED, NEUTRAL_SOFT)
+Penjelasan: Memanggil `set_pill(sec_pill, "MODE OFF", MUTED, NEUTRAL_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 566:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 567:
+Kode:         light_pill, _ = self.status_rows["lighting"]
+Penjelasan: Menetapkan variabel `(light_pill, _)` dengan nilai `self.status_rows["lighting"]`.
+
+Line 568:
+Kode:         set_pill(light_pill, "LAMPU ON" if lighting.lamp_on else "LAMPU OFF",
+Penjelasan: Memanggil `set_pill(light_pill, "LAMPU ON" if lighting.lamp_on else "LAMPU OFF", ACCENT if lighting.lamp_on else MUTED...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 569:
+Kode:                  ACCENT if lighting.lamp_on else MUTED,
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 568 (`set_pill(light_pill, "LAMPU ON" if lighting.lamp_on else ...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 570:
+Kode:                  ACCENT_SOFT if lighting.lamp_on else NEUTRAL_SOFT)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 568 (`set_pill(light_pill, "LAMPU ON" if lighting.lamp_on else ...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 571:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 572:
+Kode:         eco_pill, _ = self.status_rows["eco"]
+Penjelasan: Menetapkan variabel `(eco_pill, _)` dengan nilai `self.status_rows["eco"]`.
+
+Line 573:
+Kode:         eco_on = home.policy.shutdown_enabled or home.policy.limits_enabled
+Penjelasan: Menetapkan variabel `eco_on` dengan nilai `home.policy.shutdown_enabled or home.policy.limits_enabled`. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 574:
+Kode:         set_pill(eco_pill, "AKTIF" if eco_on else "NONAKTIF",
+Penjelasan: Memanggil `set_pill(eco_pill, "AKTIF" if eco_on else "NONAKTIF", OK if eco_on else MUTED, OK_SOFT if eco_on else NEUTR...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 575:
+Kode:                  OK if eco_on else MUTED, OK_SOFT if eco_on else NEUTRAL_SOFT)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 574 (`set_pill(eco_pill, "AKTIF" if eco_on else "NONAKTIF",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 576:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 577:
+Kode:         warnings = []
+Penjelasan: Menetapkan variabel `warnings` dengan nilai `[]`.
+
+Line 578:
+Kode:         if door_mismatch(state):
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `door_mismatch(state)` bernilai True.
+
+Line 579:
+Kode:             warnings.append("sensor pintu tidak konsisten")
+Penjelasan: Memanggil `warnings.append("sensor pintu tidak konsisten")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 580:
+Kode:         if not state.motion_sensor_online:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `not state.motion_sensor_online` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 581:
+Kode:             warnings.append("sensor gerak offline")
+Penjelasan: Memanggil `warnings.append("sensor gerak offline")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 582:
+Kode:         if security.alarm_active:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `security.alarm_active` bernilai True.
+
+Line 583:
+Kode:             warnings.append("alarm aktif")
+Penjelasan: Memanggil `warnings.append("alarm aktif")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 584:
+Kode:         system_pill, _ = self.status_rows["system"]
+Penjelasan: Menetapkan variabel `(system_pill, _)` dengan nilai `self.status_rows["system"]`.
+
+Line 585:
+Kode:         set_pill(system_pill, "WARNING" if warnings else "NORMAL",
+Penjelasan: Memanggil `set_pill(system_pill, "WARNING" if warnings else "NORMAL", WARN if warnings else OK, WARN_SOFT if warnings ...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 586:
+Kode:                  WARN if warnings else OK, WARN_SOFT if warnings else OK_SOFT)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 585 (`set_pill(system_pill, "WARNING" if warnings else "NORMAL",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 587:
+Kode:         note = ("Perlu dicek: " + ", ".join(warnings) + ".") if warnings else \
+Penjelasan: Menetapkan variabel `note` dengan nilai `("Perlu dicek: " + ", ".join(warnings) + ".") if warnings else \ "Semua evaluasi Boolean berjalan normal."`.
+
+Line 588:
+Kode:             "Semua evaluasi Boolean berjalan normal."
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 587 (`note = ("Perlu dicek: " + ", ".join(warnings) + ".") if w...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 589:
+Kode:         if not nonessential_allowed(context, home.policy):
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `not nonessential_allowed(context, home.policy)` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 590:
+Kode:             note += " Strategi 1 sedang memblokir perangkat Non-essential."
+Penjelasan: Memperbarui `note` dengan operasi `Add` terhadap `" Strategi 1 sedang memblokir perangkat Non-essential."`.
+
+Line 591:
+Kode:         self.status_note.configure(text=note)
+Penjelasan: Memanggil `self.status_note.configure(text=note)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 592:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 593:
+Kode:         self.dash_stamp.configure(
+Penjelasan: Memanggil `self.dash_stamp.configure( text=f"Pembaruan terakhir {datetime.now().strftime('%H:%M:%S')}")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 594:
+Kode:             text=f"Pembaruan terakhir {datetime.now().strftime('%H:%M:%S')}")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 593 (`self.dash_stamp.configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 595:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 596:
+Kode:         self.render_activity()
+Penjelasan: Memanggil `self.render_activity()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `update_dashboard`, baris 504-596): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 597:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 598:
+Kode:     def render_activity(self) -> None:
+Penjelasan: Mendefinisikan fungsi `render_activity` dengan parameter: self dan tipe kembalian `None`. Tujuan: Menulis ulang daftar aktivitas (event-driven, tanpa polling).
+
+Line 599:
+Kode:         """Menulis ulang daftar aktivitas (event-driven, tanpa polling)."""
+Penjelasan: Bagian docstring `render_activity`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 600:
+Kode:         self.activity_text.configure(state="normal")
+Penjelasan: Memanggil `self.activity_text.configure(state="normal")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 601:
+Kode:         self.activity_text.delete("1.0", "end")
+Penjelasan: Memanggil `self.activity_text.delete("1.0", "end")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 602:
+Kode:         if not self.events:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `not self.events` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 603:
+Kode:             self.activity_text.insert("end", "Belum ada aktivitas.\n", ("time",))
+Penjelasan: Memanggil `self.activity_text.insert("end", "Belum ada aktivitas.\n", ("time",))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 604:
+Kode:         for stamp, message in self.events:
+Penjelasan: Perulangan for: variabel `(stamp, message)` mengambil tiap elemen dari `self.events`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 605:
+Kode:             self.activity_text.insert("end", f"{stamp}  ", ("time",))
+Penjelasan: Memanggil `self.activity_text.insert("end", f"{stamp} ", ("time",))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 606:
+Kode:             self.activity_text.insert("end", message + "\n")
+Penjelasan: Memanggil `self.activity_text.insert("end", message + "\n")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 607:
+Kode:         self.activity_text.configure(state="disabled")
+Penjelasan: Memanggil `self.activity_text.configure(state="disabled")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `render_activity`, baris 598-607): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Menulis ulang daftar aktivitas (event-driven, tanpa polling).
+
+Line 608:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 609:
+Kode:     # -- PAGE 2: SETTINGS ---------------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 610:
+Kode:     def _build_settings(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_build_settings` dengan parameter: self dan tipe kembalian `None`.
+
+Line 611:
+Kode:         root = self.pages["settings"].inner
+Penjelasan: Menetapkan variabel `root` dengan nilai `self.pages["settings"].inner`.
+
+Line 612:
+Kode:         wrap = tk.Frame(root, bg=BG)
+Penjelasan: Menetapkan variabel `wrap` dengan nilai `tk.Frame(root, bg=BG)`.
+
+Line 613:
+Kode:         wrap.pack(fill="both", expand=True, padx=24, pady=22)
+Penjelasan: Memanggil `wrap.pack(fill="both", expand=True, padx=24, pady=22)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 614:
+Kode:         self._page_header(wrap, "Pengaturan",
+Penjelasan: Memanggil `self._page_header(wrap, "Pengaturan", "Ubah input simulasi. Setiap perubahan diproses oleh logika yang suda...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 615:
+Kode:                           "Ubah input simulasi. Setiap perubahan diproses oleh logika yang sudah ada.")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 614 (`self._page_header(wrap, "Pengaturan",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 616:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 617:
+Kode:         grid = tk.Frame(wrap, bg=BG)
+Penjelasan: Menetapkan variabel `grid` dengan nilai `tk.Frame(wrap, bg=BG)`.
+
+Line 618:
+Kode:         grid.pack(fill="both", expand=True)
+Penjelasan: Memanggil `grid.pack(fill="both", expand=True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 619:
+Kode:         grid.grid_columnconfigure(0, weight=1, uniform="col")
+Penjelasan: Memanggil `grid.grid_columnconfigure(0, weight=1, uniform="col")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 620:
+Kode:         grid.grid_columnconfigure(1, weight=1, uniform="col")
+Penjelasan: Memanggil `grid.grid_columnconfigure(1, weight=1, uniform="col")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 621:
+Kode:         left = tk.Frame(grid, bg=BG)
+Penjelasan: Menetapkan variabel `left` dengan nilai `tk.Frame(grid, bg=BG)`.
+
+Line 622:
+Kode:         right = tk.Frame(grid, bg=BG)
+Penjelasan: Menetapkan variabel `right` dengan nilai `tk.Frame(grid, bg=BG)`.
+
+Line 623:
+Kode:         left.grid(row=0, column=0, sticky="nsew", padx=(0, 7))
+Penjelasan: Memanggil `left.grid(row=0, column=0, sticky="nsew", padx=(0, 7))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 624:
+Kode:         right.grid(row=0, column=1, sticky="nsew", padx=(7, 0))
+Penjelasan: Memanggil `right.grid(row=0, column=1, sticky="nsew", padx=(7, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 625:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 626:
+Kode:         # --- Sensor configuration
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 627:
+Kode:         sensor_card = Card(left, "Konfigurasi Sensor", "Nilai sensor dan kondisi rumah.")
+Penjelasan: Menetapkan variabel `sensor_card` dengan nilai `Card(left, "Konfigurasi Sensor", "Nilai sensor dan kondisi rumah.")`.
+
+Line 628:
+Kode:         sensor_card.pack(fill="x")
+Penjelasan: Memanggil `sensor_card.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 629:
+Kode:         self.sensor_toggles: Dict[str, Toggle] = {}
+Penjelasan: Mendeklarasikan variabel `self.sensor_toggles` bertipe `Dict[str, Toggle]` dengan nilai awal `{}`.
+
+Line 630:
+Kode:         for field, label, yes, no in SENSOR_ROWS:
+Penjelasan: Perulangan for: variabel `(field, label, yes, no)` mengambil tiap elemen dari `SENSOR_ROWS`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 631:
+Kode:             row = tk.Frame(sensor_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(sensor_card.body, bg=PANEL)`.
+
+Line 632:
+Kode:             row.pack(fill="x", pady=4)
+Penjelasan: Memanggil `row.pack(fill="x", pady=4)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 633:
+Kode:             text_label(row, label, bg=PANEL).pack(side="left")
+Penjelasan: Memanggil `text_label(row, label, bg=PANEL).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 634:
+Kode:             toggle = Toggle(row, value=getattr(self.home.state, field),
+Penjelasan: Menetapkan variabel `toggle` dengan nilai `Toggle(row, value=getattr(self.home.state, field), command=lambda value, f=field: self.on_sensor(f, value))`.
+
+Line 635:
+Kode:                             command=lambda value, f=field: self.on_sensor(f, value))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 634 (`toggle = Toggle(row, value=getattr(self.home.state, field),`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 636:
+Kode:             toggle.pack(side="right")
+Penjelasan: Memanggil `toggle.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 637:
+Kode:             self.sensor_toggles[field] = toggle
+Penjelasan: Menetapkan variabel `self.sensor_toggles[field]` dengan nilai `toggle`.
+
+Line 638:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 639:
+Kode:         # --- Security configuration
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 640:
+Kode:         sec_card = Card(left, "Keamanan", "Alarm = mode_keamanan AND (pintu OR gerak).")
+Penjelasan: Menetapkan variabel `sec_card` dengan nilai `Card(left, "Keamanan", "Alarm = mode_keamanan AND (pintu OR gerak).")`.
+
+Line 641:
+Kode:         sec_card.pack(fill="x", pady=(14, 0))
+Penjelasan: Memanggil `sec_card.pack(fill="x", pady=(14, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 642:
+Kode:         row = tk.Frame(sec_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(sec_card.body, bg=PANEL)`.
+
+Line 643:
+Kode:         row.pack(fill="x")
+Penjelasan: Memanggil `row.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 644:
+Kode:         text_label(row, "Mode keamanan", bg=PANEL).pack(side="left")
+Penjelasan: Memanggil `text_label(row, "Mode keamanan", bg=PANEL).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 645:
+Kode:         self.security_toggle = Toggle(row, value=self.home.state.security_mode,
+Penjelasan: Menetapkan variabel `self.security_toggle` dengan nilai `Toggle(row, value=self.home.state.security_mode, command=self.on_security_mode)`.
+
+Line 646:
+Kode:                                      command=self.on_security_mode)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 645 (`self.security_toggle = Toggle(row, value=self.home.state....`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 647:
+Kode:         self.security_toggle.pack(side="right")
+Penjelasan: Memanggil `self.security_toggle.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 648:
+Kode:         sec_state = tk.Frame(sec_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `sec_state` dengan nilai `tk.Frame(sec_card.body, bg=PANEL)`.
+
+Line 649:
+Kode:         sec_state.pack(fill="x", pady=(10, 0))
+Penjelasan: Memanggil `sec_state.pack(fill="x", pady=(10, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 650:
+Kode:         self.security_pill = pill(sec_state)
+Penjelasan: Menetapkan variabel `self.security_pill` dengan nilai `pill(sec_state)`.
+
+Line 651:
+Kode:         self.security_pill.pack(side="left")
+Penjelasan: Memanggil `self.security_pill.pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 652:
+Kode:         self.security_reason = wrap_paragraph(text_label(sec_card.body, "", bg=PANEL, fg=DIM,
+Penjelasan: Menetapkan variabel `self.security_reason` dengan nilai `wrap_paragraph(text_label(sec_card.body, "", bg=PANEL, fg=DIM, font=FONTS["small"]), sec_card.body)`.
+
+Line 653:
+Kode:                                                          font=FONTS["small"]), sec_card.body)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 652 (`self.security_reason = wrap_paragraph(text_label(sec_card...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 654:
+Kode:         self.security_reason.pack(fill="x", pady=(8, 0))
+Penjelasan: Memanggil `self.security_reason.pack(fill="x", pady=(8, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 655:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 656:
+Kode:         # --- Lighting configuration
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 657:
+Kode:         light_card = Card(left, "Pencahayaan", "lamp_on = occupied AND dark (mode AUTO).")
+Penjelasan: Menetapkan variabel `light_card` dengan nilai `Card(left, "Pencahayaan", "lamp_on = occupied AND dark (mode AUTO).")`.
+
+Line 658:
+Kode:         light_card.pack(fill="x", pady=(14, 0))
+Penjelasan: Memanggil `light_card.pack(fill="x", pady=(14, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 659:
+Kode:         modes = tk.Frame(light_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `modes` dengan nilai `tk.Frame(light_card.body, bg=PANEL)`.
+
+Line 660:
+Kode:         modes.pack(fill="x")
+Penjelasan: Memanggil `modes.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 661:
+Kode:         self.mode_var = tk.StringVar(value=self.home.mode.value)
+Penjelasan: Menetapkan variabel `self.mode_var` dengan nilai `tk.StringVar(value=self.home.mode.value)`.
+
+Line 662:
+Kode:         for mode in LightingMode:
+Penjelasan: Perulangan for: variabel `mode` mengambil tiap elemen dari `LightingMode`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 663:
+Kode:             ttk.Radiobutton(modes, text=mode.value, value=mode.value, variable=self.mode_var,
+Penjelasan: Memanggil `ttk.Radiobutton(modes, text=mode.value, value=mode.value, variable=self.mode_var, style="TRadiobutton", com...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 664:
+Kode:                             style="TRadiobutton", command=self.on_lighting_mode
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 663 (`ttk.Radiobutton(modes, text=mode.value, value=mode.value,...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 665:
+Kode:                             ).pack(side="left", padx=(0, 6))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 663 (`ttk.Radiobutton(modes, text=mode.value, value=mode.value,...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 666:
+Kode:         light_state = tk.Frame(light_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `light_state` dengan nilai `tk.Frame(light_card.body, bg=PANEL)`.
+
+Line 667:
+Kode:         light_state.pack(fill="x", pady=(10, 0))
+Penjelasan: Memanggil `light_state.pack(fill="x", pady=(10, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 668:
+Kode:         self.lighting_pill = pill(light_state)
+Penjelasan: Menetapkan variabel `self.lighting_pill` dengan nilai `pill(light_state)`.
+
+Line 669:
+Kode:         self.lighting_pill.pack(side="left")
+Penjelasan: Memanggil `self.lighting_pill.pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 670:
+Kode:         self.lighting_reason = wrap_paragraph(text_label(light_card.body, "", bg=PANEL, fg=DIM,
+Penjelasan: Menetapkan variabel `self.lighting_reason` dengan nilai `wrap_paragraph(text_label(light_card.body, "", bg=PANEL, fg=DIM, font=FONTS["small"]), light_card.body)`.
+
+Line 671:
+Kode:                                                          font=FONTS["small"]), light_card.body)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 670 (`self.lighting_reason = wrap_paragraph(text_label(light_ca...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 672:
+Kode:         self.lighting_reason.pack(fill="x", pady=(8, 0))
+Penjelasan: Memanggil `self.lighting_reason.pack(fill="x", pady=(8, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 673:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 674:
+Kode:         # --- Appliances
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 675:
+Kode:         app_card = Card(right, "Perangkat", "Kebijakan essential/conditional/non-essential tetap berlaku.")
+Penjelasan: Menetapkan variabel `app_card` dengan nilai `Card(right, "Perangkat", "Kebijakan essential/conditional/non-essential tetap berlaku.")`.
+
+Line 676:
+Kode:         app_card.pack(fill="x")
+Penjelasan: Memanggil `app_card.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 677:
+Kode:         self.device_card_body = app_card.body
+Penjelasan: Menetapkan variabel `self.device_card_body` dengan nilai `app_card.body`.
+
+Line 678:
+Kode:         self.device_rows: Dict[str, Dict[str, tk.Misc]] = {}
+Penjelasan: Mendeklarasikan variabel `self.device_rows` bertipe `Dict[str, Dict[str, tk.Misc]]` dengan nilai awal `{}`.
+
+Line 679:
+Kode:         self._rebuild_device_rows()
+Penjelasan: Memanggil `self._rebuild_device_rows()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 680:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 681:
+Kode:         # --- Energy management
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 682:
+Kode:         energy_card = Card(right, "Manajemen Energi", "Strategi hemat energi dan waktu simulasi.")
+Penjelasan: Menetapkan variabel `energy_card` dengan nilai `Card(right, "Manajemen Energi", "Strategi hemat energi dan waktu simulasi.")`.
+
+Line 683:
+Kode:         energy_card.pack(fill="x", pady=(14, 0))
+Penjelasan: Memanggil `energy_card.pack(fill="x", pady=(14, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 684:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 685:
+Kode:         row = tk.Frame(energy_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(energy_card.body, bg=PANEL)`.
+
+Line 686:
+Kode:         row.pack(fill="x", pady=3)
+Penjelasan: Memanggil `row.pack(fill="x", pady=3)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 687:
+Kode:         text_label(row, "Mode hemat energi", bg=PANEL).pack(side="left")
+Penjelasan: Memanggil `text_label(row, "Mode hemat energi", bg=PANEL).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 688:
+Kode:         self.eco_toggle = Toggle(row, value=self.home.state.energy_saving_mode,
+Penjelasan: Menetapkan variabel `self.eco_toggle` dengan nilai `Toggle(row, value=self.home.state.energy_saving_mode, command=self.on_energy_saving)`.
+
+Line 689:
+Kode:                                 command=self.on_energy_saving)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 688 (`self.eco_toggle = Toggle(row, value=self.home.state.energ...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 690:
+Kode:         self.eco_toggle.pack(side="right")
+Penjelasan: Memanggil `self.eco_toggle.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 691:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 692:
+Kode:         row = tk.Frame(energy_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(energy_card.body, bg=PANEL)`.
+
+Line 693:
+Kode:         row.pack(fill="x", pady=3)
+Penjelasan: Memanggil `row.pack(fill="x", pady=3)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 694:
+Kode:         text_label(row, "Strategy 1 — shutdown Non-essential", bg=PANEL).pack(side="left")
+Penjelasan: Memanggil `text_label(row, "Strategy 1 — shutdown Non-essential", bg=PANEL).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 695:
+Kode:         self.strategy1_toggle = Toggle(row, value=self.home.policy.shutdown_enabled,
+Penjelasan: Menetapkan variabel `self.strategy1_toggle` dengan nilai `Toggle(row, value=self.home.policy.shutdown_enabled, command=lambda v: self.on_strategy("shutdown", v))`.
+
+Line 696:
+Kode:                                        command=lambda v: self.on_strategy("shutdown", v))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 695 (`self.strategy1_toggle = Toggle(row, value=self.home.polic...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 697:
+Kode:         self.strategy1_toggle.pack(side="right")
+Penjelasan: Memanggil `self.strategy1_toggle.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 698:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 699:
+Kode:         row = tk.Frame(energy_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(energy_card.body, bg=PANEL)`.
+
+Line 700:
+Kode:         row.pack(fill="x", pady=3)
+Penjelasan: Memanggil `row.pack(fill="x", pady=3)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 701:
+Kode:         text_label(row, "Strategy 2 — batas penggunaan", bg=PANEL).pack(side="left")
+Penjelasan: Memanggil `text_label(row, "Strategy 2 — batas penggunaan", bg=PANEL).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 702:
+Kode:         self.strategy2_toggle = Toggle(row, value=self.home.policy.limits_enabled,
+Penjelasan: Menetapkan variabel `self.strategy2_toggle` dengan nilai `Toggle(row, value=self.home.policy.limits_enabled, command=lambda v: self.on_strategy("limits", v))`.
+
+Line 703:
+Kode:                                        command=lambda v: self.on_strategy("limits", v))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 702 (`self.strategy2_toggle = Toggle(row, value=self.home.polic...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 704:
+Kode:         self.strategy2_toggle.pack(side="right")
+Penjelasan: Memanggil `self.strategy2_toggle.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 705:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 706:
+Kode:         self.energy_note = wrap_paragraph(text_label(energy_card.body, "", bg=PANEL, fg=DIM,
+Penjelasan: Menetapkan variabel `self.energy_note` dengan nilai `wrap_paragraph(text_label(energy_card.body, "", bg=PANEL, fg=DIM, font=FONTS["small"]), energy_card.body)`.
+
+Line 707:
+Kode:                                                      font=FONTS["small"]), energy_card.body)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 706 (`self.energy_note = wrap_paragraph(text_label(energy_card....`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 708:
+Kode:         self.energy_note.pack(fill="x", pady=(10, 0))
+Penjelasan: Memanggil `self.energy_note.pack(fill="x", pady=(10, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 709:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 710:
+Kode:         time_row = tk.Frame(energy_card.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `time_row` dengan nilai `tk.Frame(energy_card.body, bg=PANEL)`.
+
+Line 711:
+Kode:         time_row.pack(fill="x", pady=(12, 0))
+Penjelasan: Memanggil `time_row.pack(fill="x", pady=(12, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 712:
+Kode:         text_label(time_row, "Majukan waktu", bg=PANEL).pack(side="left")
+Penjelasan: Memanggil `text_label(time_row, "Majukan waktu", bg=PANEL).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 713:
+Kode:         self.minutes_var = tk.StringVar(value="30")
+Penjelasan: Menetapkan variabel `self.minutes_var` dengan nilai `tk.StringVar(value="30")`.
+
+Line 714:
+Kode:         ttk.Spinbox(time_row, from_=1, to=1440, increment=10, width=5,
+Penjelasan: Memanggil `ttk.Spinbox(time_row, from_=1, to=1440, increment=10, width=5, textvariable=self.minutes_var, style="TSpinb...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 715:
+Kode:                     textvariable=self.minutes_var, style="TSpinbox").pack(side="left", padx=(10, 6))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 714 (`ttk.Spinbox(time_row, from_=1, to=1440, increment=10, wid...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 716:
+Kode:         ttk.Button(time_row, text="Majukan", style="Accent.TButton",
+Penjelasan: Memanggil `ttk.Button(time_row, text="Majukan", style="Accent.TButton", command=self.on_advance).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 717:
+Kode:                    command=self.on_advance).pack(side="left")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 716 (`ttk.Button(time_row, text="Majukan", style="Accent.TButton",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 718:
+Kode:         ttk.Button(time_row, text="Hari baru", style="Ghost.TButton",
+Penjelasan: Memanggil `ttk.Button(time_row, text="Hari baru", style="Ghost.TButton", command=self.on_new_day).pack(side="left", pa...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 719:
+Kode:                    command=self.on_new_day).pack(side="left", padx=(6, 0))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 718 (`ttk.Button(time_row, text="Hari baru", style="Ghost.TButt...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 720:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 721:
+Kode:         # --- Reset
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 722:
+Kode:         reset_card = Card(right, "Reset Simulasi", "Mengembalikan state ke kondisi awal config.")
+Penjelasan: Menetapkan variabel `reset_card` dengan nilai `Card(right, "Reset Simulasi", "Mengembalikan state ke kondisi awal config.")`.
+
+Line 723:
+Kode:         reset_card.pack(fill="x", pady=(14, 0))
+Penjelasan: Memanggil `reset_card.pack(fill="x", pady=(14, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 724:
+Kode:         ttk.Button(reset_card.body, text="Reset ke kondisi awal", style="Danger.TButton",
+Penjelasan: Memanggil `ttk.Button(reset_card.body, text="Reset ke kondisi awal", style="Danger.TButton", command=self.on_reset).pa...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 725:
+Kode:                    command=self.on_reset).pack(anchor="w")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 724 (`ttk.Button(reset_card.body, text="Reset ke kondisi awal",...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 726:
+Kode:         wrap_paragraph(text_label(reset_card.body,
+Penjelasan: Memanggil `wrap_paragraph(text_label(reset_card.body, "Perangkat kembali OFF (Essential ON), sensor kembali default, "...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 727:
+Kode:                                   "Perangkat kembali OFF (Essential ON), sensor kembali default, "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 726 (`wrap_paragraph(text_label(reset_card.body,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 728:
+Kode:                                   "penghitung harian nol.", bg=PANEL, fg=DIM,
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 726 (`wrap_paragraph(text_label(reset_card.body,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 729:
+Kode:                                   font=FONTS["small"]), reset_card.body).pack(fill="x", pady=(8, 0))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 726 (`wrap_paragraph(text_label(reset_card.body,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Hubungan antarbaris (fungsi `_build_settings`, baris 610-729): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 730:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 731:
+Kode:     def _rebuild_device_rows(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_rebuild_device_rows` dengan parameter: self dan tipe kembalian `None`. Tujuan: Membangun ulang daftar perangkat (dipakai saat start dan setelah reset).
+
+Line 732:
+Kode:         """Membangun ulang daftar perangkat (dipakai saat start dan setelah reset)."""
+Penjelasan: Bagian docstring `_rebuild_device_rows`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 733:
+Kode:         for row in getattr(self, "_device_row_frames", []):
+Penjelasan: Perulangan for: variabel `row` mengambil tiap elemen dari `getattr(self, "_device_row_frames", [])`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 734:
+Kode:             row.destroy()
+Penjelasan: Memanggil `row.destroy()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 735:
+Kode:         self._device_row_frames: List[tk.Frame] = []
+Penjelasan: Mendeklarasikan variabel `self._device_row_frames` bertipe `List[tk.Frame]` dengan nilai awal `[]`.
+
+Line 736:
+Kode:         self.device_rows.clear()
+Penjelasan: Memanggil `self.device_rows.clear()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 737:
+Kode:         for device in self.home.manager.devices:
+Penjelasan: Perulangan for: variabel `device` mengambil tiap elemen dari `self.home.manager.devices`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 738:
+Kode:             self._device_row_frames.append(self._build_device_row(self.device_card_body, device))
+Penjelasan: Memanggil `self._device_row_frames.append(self._build_device_row(self.device_card_body, device))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_rebuild_device_rows`, baris 731-738): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Membangun ulang daftar perangkat (dipakai saat start dan setelah reset).
+
+Line 739:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 740:
+Kode:     def _build_device_row(self, parent: tk.Misc, device: Appliance) -> tk.Frame:
+Penjelasan: Mendefinisikan fungsi `_build_device_row` dengan parameter: self, parent: tk.Misc, device: Appliance dan tipe kembalian `tk.Frame`.
+
+Line 741:
+Kode:         name = device.spec.name
+Penjelasan: Menetapkan variabel `name` dengan nilai `device.spec.name`.
+
+Line 742:
+Kode:         row = tk.Frame(parent, bg=PANEL)
+Penjelasan: Menetapkan variabel `row` dengan nilai `tk.Frame(parent, bg=PANEL)`.
+
+Line 743:
+Kode:         row.pack(fill="x", pady=(0, 10))
+Penjelasan: Memanggil `row.pack(fill="x", pady=(0, 10))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 744:
+Kode:         top = tk.Frame(row, bg=PANEL)
+Penjelasan: Menetapkan variabel `top` dengan nilai `tk.Frame(row, bg=PANEL)`.
+
+Line 745:
+Kode:         top.pack(fill="x")
+Penjelasan: Memanggil `top.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 746:
+Kode:         text_label(top, name, bg=PANEL, font=FONTS["body_bold"]).pack(side="left")
+Penjelasan: Memanggil `text_label(top, name, bg=PANEL, font=FONTS["body_bold"]).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 747:
+Kode:         state_pill = pill(top)
+Penjelasan: Menetapkan variabel `state_pill` dengan nilai `pill(top)`.
+
+Line 748:
+Kode:         state_pill.pack(side="right")
+Penjelasan: Memanggil `state_pill.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 749:
+Kode:         button = ttk.Button(top, text="—", width=9,
+Penjelasan: Menetapkan variabel `button` dengan nilai `ttk.Button(top, text="—", width=9, command=lambda n=name: self.on_device(n))`.
+
+Line 750:
+Kode:                             command=lambda n=name: self.on_device(n))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 749 (`button = ttk.Button(top, text="—", width=9,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 751:
+Kode:         button.pack(side="right", padx=(0, 8))
+Penjelasan: Memanggil `button.pack(side="right", padx=(0, 8))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 752:
+Kode:         meta = wrap_paragraph(text_label(row, "", bg=PANEL, fg=DIM, font=FONTS["small"]), row)
+Penjelasan: Menetapkan variabel `meta` dengan nilai `wrap_paragraph(text_label(row, "", bg=PANEL, fg=DIM, font=FONTS["small"]), row)`.
+
+Line 753:
+Kode:         meta.pack(fill="x", pady=(3, 0))
+Penjelasan: Memanggil `meta.pack(fill="x", pady=(3, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 754:
+Kode:         self.device_rows[name] = {"pill": state_pill, "button": button, "meta": meta}
+Penjelasan: Menetapkan variabel `self.device_rows[name]` dengan nilai `{"pill": state_pill, "button": button, "meta": meta}`.
+
+Line 755:
+Kode:         return row
+Penjelasan: Mengembalikan hasil ekspresi `row` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_build_device_row`, baris 740-755): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 756:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 757:
+Kode:     # -- PAGE 3: LOGIC ------------------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 758:
+Kode:     def _build_logic(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_build_logic` dengan parameter: self dan tipe kembalian `None`.
+
+Line 759:
+Kode:         root = self.pages["logic"].inner
+Penjelasan: Menetapkan variabel `root` dengan nilai `self.pages["logic"].inner`.
+
+Line 760:
+Kode:         wrap = tk.Frame(root, bg=BG)
+Penjelasan: Menetapkan variabel `wrap` dengan nilai `tk.Frame(root, bg=BG)`.
+
+Line 761:
+Kode:         wrap.pack(fill="both", expand=True, padx=24, pady=22)
+Penjelasan: Memanggil `wrap.pack(fill="both", expand=True, padx=24, pady=22)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 762:
+Kode:         self._page_header(
+Penjelasan: Memanggil `self._page_header( wrap, "Logika & Demonstrasi", "Enam operator Boolean, tabel kebenaran, dan pemetaan ke a...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 763:
+Kode:             wrap, "Logika & Demonstrasi",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 762 (`self._page_header(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 764:
+Kode:             "Enam operator Boolean, tabel kebenaran, dan pemetaan ke aturan simulasi yang sebenarnya.")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 762 (`self._page_header(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 765:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 766:
+Kode:         chain = Card(wrap, "Alur Evaluasi")
+Penjelasan: Menetapkan variabel `chain` dengan nilai `Card(wrap, "Alur Evaluasi")`.
+
+Line 767:
+Kode:         chain.pack(fill="x")
+Penjelasan: Memanggil `chain.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 768:
+Kode:         flow = tk.Frame(chain.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `flow` dengan nilai `tk.Frame(chain.body, bg=PANEL)`.
+
+Line 769:
+Kode:         flow.pack(fill="x", pady=(4, 0))
+Penjelasan: Memanggil `flow.pack(fill="x", pady=(4, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 770:
+Kode:         steps = ["Input sensor", "Evaluasi Boolean", "Keputusan sistem", "Output aktuator"]
+Penjelasan: Menetapkan variabel `steps` dengan nilai `["Input sensor", "Evaluasi Boolean", "Keputusan sistem", "Output aktuator"]`.
+
+Line 771:
+Kode:         for index, step in enumerate(steps):
+Penjelasan: Perulangan for: variabel `(index, step)` mengambil tiap elemen dari `enumerate(steps)`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 772:
+Kode:             text_label(flow, step, bg=PANEL_ALT, fg=TEXT, font=FONTS["small"],
+Penjelasan: Memanggil `text_label(flow, step, bg=PANEL_ALT, fg=TEXT, font=FONTS["small"], padx=10, pady=5).pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 773:
+Kode:                        padx=10, pady=5).pack(side="left")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 772 (`text_label(flow, step, bg=PANEL_ALT, fg=TEXT, font=FONTS[...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 774:
+Kode:             if index < len(steps) - 1:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `index < len(steps) - 1` bernilai True.
+
+Line 775:
+Kode:                 text_label(flow, "→", bg=PANEL, fg=ACCENT, font=FONTS["body_bold"]).pack(
+Penjelasan: Memanggil `text_label(flow, "→", bg=PANEL, fg=ACCENT, font=FONTS["body_bold"]).pack( side="left", padx=6)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 776:
+Kode:                     side="left", padx=6)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 775 (`text_label(flow, "→", bg=PANEL, fg=ACCENT, font=FONTS["bo...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 777:
+Kode:         self.chain_note = wrap_paragraph(text_label(chain.body, "", bg=PANEL, fg=DIM,
+Penjelasan: Menetapkan variabel `self.chain_note` dengan nilai `wrap_paragraph(text_label(chain.body, "", bg=PANEL, fg=DIM, font=FONTS["small"]), chain.body)`.
+
+Line 778:
+Kode:                                                     font=FONTS["small"]), chain.body)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 777 (`self.chain_note = wrap_paragraph(text_label(chain.body, "...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 779:
+Kode:         self.chain_note.pack(fill="x", pady=(10, 0))
+Penjelasan: Memanggil `self.chain_note.pack(fill="x", pady=(10, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 780:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 781:
+Kode:         # --- A. Laboratorium operator
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 782:
+Kode:         lab = Card(wrap, "A. Laboratorium Operator Boolean",
+Penjelasan: Menetapkan variabel `lab` dengan nilai `Card(wrap, "A. Laboratorium Operator Boolean", "Ubah input, hasil dihitung oleh boolean_operations.evaluate...`.
+
+Line 783:
+Kode:                    "Ubah input, hasil dihitung oleh boolean_operations.evaluate_operator().")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 782 (`lab = Card(wrap, "A. Laboratorium Operator Boolean",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 784:
+Kode:         lab.pack(fill="x", pady=(16, 0))
+Penjelasan: Memanggil `lab.pack(fill="x", pady=(16, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 785:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 786:
+Kode:         selector = tk.Frame(lab.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `selector` dengan nilai `tk.Frame(lab.body, bg=PANEL)`.
+
+Line 787:
+Kode:         selector.pack(fill="x")
+Penjelasan: Memanggil `selector.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 788:
+Kode:         self.operator_buttons: Dict[str, tk.Label] = {}
+Penjelasan: Mendeklarasikan variabel `self.operator_buttons` bertipe `Dict[str, tk.Label]` dengan nilai awal `{}`.
+
+Line 789:
+Kode:         for name in OPERATOR_NAMES:
+Penjelasan: Perulangan for: variabel `name` mengambil tiap elemen dari `OPERATOR_NAMES`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 790:
+Kode:             chip = tk.Label(selector, text=name, bg=PANEL_ALT, fg=MUTED, font=FONTS["body_bold"],
+Penjelasan: Menetapkan variabel `chip` dengan nilai `tk.Label(selector, text=name, bg=PANEL_ALT, fg=MUTED, font=FONTS["body_bold"], padx=14, pady=6, cursor="han...`.
+
+Line 791:
+Kode:                             padx=14, pady=6, cursor="hand2")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 790 (`chip = tk.Label(selector, text=name, bg=PANEL_ALT, fg=MUT...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 792:
+Kode:             chip.pack(side="left", padx=(0, 6))
+Penjelasan: Memanggil `chip.pack(side="left", padx=(0, 6))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 793:
+Kode:             chip.bind("<Button-1>", lambda _e, n=name: self.select_operator(n))
+Penjelasan: Memanggil `chip.bind("<Button-1>", lambda _e, n=name: self.select_operator(n))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 794:
+Kode:             self.operator_buttons[name] = chip
+Penjelasan: Menetapkan variabel `self.operator_buttons[name]` dengan nilai `chip`.
+
+Line 795:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 796:
+Kode:         body = tk.Frame(lab.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `body` dengan nilai `tk.Frame(lab.body, bg=PANEL)`.
+
+Line 797:
+Kode:         body.pack(fill="x", pady=(14, 0))
+Penjelasan: Memanggil `body.pack(fill="x", pady=(14, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 798:
+Kode:         body.grid_columnconfigure(0, weight=1)
+Penjelasan: Memanggil `body.grid_columnconfigure(0, weight=1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 799:
+Kode:         body.grid_columnconfigure(1, weight=0)
+Penjelasan: Memanggil `body.grid_columnconfigure(1, weight=0)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 800:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 801:
+Kode:         inputs = tk.Frame(body, bg=PANEL)
+Penjelasan: Menetapkan variabel `inputs` dengan nilai `tk.Frame(body, bg=PANEL)`.
+
+Line 802:
+Kode:         inputs.grid(row=0, column=0, sticky="nw")
+Penjelasan: Memanggil `inputs.grid(row=0, column=0, sticky="nw")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 803:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 804:
+Kode:         self.operator_name = "AND"
+Penjelasan: Menetapkan variabel `self.operator_name` dengan nilai `"AND"`.
+
+Line 805:
+Kode:         input_row = tk.Frame(inputs, bg=PANEL)
+Penjelasan: Menetapkan variabel `input_row` dengan nilai `tk.Frame(inputs, bg=PANEL)`.
+
+Line 806:
+Kode:         input_row.pack(fill="x")
+Penjelasan: Memanggil `input_row.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 807:
+Kode:         self.input_a = True
+Penjelasan: Menetapkan variabel `self.input_a` dengan nilai `True`.
+
+Line 808:
+Kode:         self.input_b = True
+Penjelasan: Menetapkan variabel `self.input_b` dengan nilai `True`.
+
+Line 809:
+Kode:         self.input_a_label = tk.Label(input_row, text="1", bg=PANEL, fg=ACCENT,
+Penjelasan: Menetapkan variabel `self.input_a_label` dengan nilai `tk.Label(input_row, text="1", bg=PANEL, fg=ACCENT, font=FONTS["mono_big"], width=3)`.
+
+Line 810:
+Kode:                                       font=FONTS["mono_big"], width=3)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 809 (`self.input_a_label = tk.Label(input_row, text="1", bg=PAN...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 811:
+Kode:         self.input_a_label.pack(side="left")
+Penjelasan: Memanggil `self.input_a_label.pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 812:
+Kode:         ttk.Button(input_row, text="A", width=3,
+Penjelasan: Memanggil `ttk.Button(input_row, text="A", width=3, command=lambda: self.toggle_input("A")).pack(side="left", padx=(2,...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 813:
+Kode:                    command=lambda: self.toggle_input("A")).pack(side="left", padx=(2, 14))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 812 (`ttk.Button(input_row, text="A", width=3,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 814:
+Kode:         self.input_b_label = tk.Label(input_row, text="1", bg=PANEL, fg=ACCENT,
+Penjelasan: Menetapkan variabel `self.input_b_label` dengan nilai `tk.Label(input_row, text="1", bg=PANEL, fg=ACCENT, font=FONTS["mono_big"], width=3)`.
+
+Line 815:
+Kode:                                       font=FONTS["mono_big"], width=3)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 814 (`self.input_b_label = tk.Label(input_row, text="1", bg=PAN...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 816:
+Kode:         self.input_b_label.pack(side="left")
+Penjelasan: Memanggil `self.input_b_label.pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 817:
+Kode:         self.input_b_button = ttk.Button(input_row, text="B", width=3,
+Penjelasan: Menetapkan variabel `self.input_b_button` dengan nilai `ttk.Button(input_row, text="B", width=3, command=lambda: self.toggle_input("B"))`.
+
+Line 818:
+Kode:                                          command=lambda: self.toggle_input("B"))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 817 (`self.input_b_button = ttk.Button(input_row, text="B", wid...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 819:
+Kode:         self.input_b_button.pack(side="left", padx=(2, 0))
+Penjelasan: Memanggil `self.input_b_button.pack(side="left", padx=(2, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 820:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 821:
+Kode:         self.output_label = tk.Label(inputs, text="", bg=PANEL, fg=OK, font=FONTS["mono_big"],
+Penjelasan: Menetapkan variabel `self.output_label` dengan nilai `tk.Label(inputs, text="", bg=PANEL, fg=OK, font=FONTS["mono_big"], anchor="w", justify="left", width=1)`.
+
+Line 822:
+Kode:                                      anchor="w", justify="left", width=1)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 821 (`self.output_label = tk.Label(inputs, text="", bg=PANEL, f...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 823:
+Kode:         self.output_label.pack(fill="x", pady=(10, 0))
+Penjelasan: Memanggil `self.output_label.pack(fill="x", pady=(10, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 824:
+Kode:         self.operator_note = wrap_paragraph(text_label(inputs, "", bg=PANEL, fg=MUTED,
+Penjelasan: Menetapkan variabel `self.operator_note` dengan nilai `wrap_paragraph(text_label(inputs, "", bg=PANEL, fg=MUTED, font=FONTS["small"]), inputs)`.
+
+Line 825:
+Kode:                                                       font=FONTS["small"]), inputs)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 824 (`self.operator_note = wrap_paragraph(text_label(inputs, ""...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 826:
+Kode:         self.operator_note.pack(fill="x", pady=(6, 0))
+Penjelasan: Memanggil `self.operator_note.pack(fill="x", pady=(6, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 827:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 828:
+Kode:         table_card = tk.Frame(body, bg=PANEL_ALT, highlightbackground=BORDER_SOFT,
+Penjelasan: Menetapkan variabel `table_card` dengan nilai `tk.Frame(body, bg=PANEL_ALT, highlightbackground=BORDER_SOFT, highlightthickness=1)`.
+
+Line 829:
+Kode:                               highlightthickness=1)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 828 (`table_card = tk.Frame(body, bg=PANEL_ALT, highlightbackgr...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 830:
+Kode:         table_card.grid(row=0, column=1, sticky="ne", padx=(20, 0))
+Penjelasan: Memanggil `table_card.grid(row=0, column=1, sticky="ne", padx=(20, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 831:
+Kode:         tk.Label(table_card, text="TABEL KEBENARAN", bg=PANEL_ALT, fg=MUTED,
+Penjelasan: Memanggil `tk.Label(table_card, text="TABEL KEBENARAN", bg=PANEL_ALT, fg=MUTED, font=FONTS["caption"]).pack(anchor="w"...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 832:
+Kode:                  font=FONTS["caption"]).pack(anchor="w", padx=12, pady=(10, 6))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 831 (`tk.Label(table_card, text="TABEL KEBENARAN", bg=PANEL_ALT...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 833:
+Kode:         self.truth_table = ttk.Treeview(table_card, show="headings", height=4,
+Penjelasan: Menetapkan variabel `self.truth_table` dengan nilai `ttk.Treeview(table_card, show="headings", height=4, style="Treeview")`.
+
+Line 834:
+Kode:                                         style="Treeview")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 833 (`self.truth_table = ttk.Treeview(table_card, show="heading...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 835:
+Kode:         self.truth_table.pack(padx=12, pady=(0, 12))
+Penjelasan: Memanggil `self.truth_table.pack(padx=12, pady=(0, 12))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 836:
+Kode:         self.truth_table.tag_configure("active", background=ACCENT_SOFT, foreground=ACCENT)
+Penjelasan: Memanggil `self.truth_table.tag_configure("active", background=ACCENT_SOFT, foreground=ACCENT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 837:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 838:
+Kode:         # --- B. Pemetaan logika smart home
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 839:
+Kode:         mapping = Card(wrap, "B. Pemetaan Logika Smart Home",
+Penjelasan: Menetapkan variabel `mapping` dengan nilai `Card(wrap, "B. Pemetaan Logika Smart Home", "Rumus di bawah diambil langsung dari modul yang dipakai sistem...`.
+
+Line 840:
+Kode:                        "Rumus di bawah diambil langsung dari modul yang dipakai sistem, bukan dibuat ulang.")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 839 (`mapping = Card(wrap, "B. Pemetaan Logika Smart Home",`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 841:
+Kode:         mapping.pack(fill="x", pady=(16, 0))
+Penjelasan: Memanggil `mapping.pack(fill="x", pady=(16, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 842:
+Kode:         self.rule_frame = tk.Frame(mapping.body, bg=PANEL)
+Penjelasan: Menetapkan variabel `self.rule_frame` dengan nilai `tk.Frame(mapping.body, bg=PANEL)`.
+
+Line 843:
+Kode:         self.rule_frame.pack(fill="x")
+Penjelasan: Memanggil `self.rule_frame.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 844:
+Kode:         self.rule_widgets: List[Dict[str, tk.Label]] = []
+Penjelasan: Mendeklarasikan variabel `self.rule_widgets` bertipe `List[Dict[str, tk.Label]]` dengan nilai awal `[]`.
+
+Hubungan antarbaris (fungsi `_build_logic`, baris 758-844): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 845:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 846:
+Kode:     def _build_rule_row(self, name: str, tag: str) -> Dict[str, tk.Label]:
+Penjelasan: Mendefinisikan fungsi `_build_rule_row` dengan parameter: self, name: str, tag: str dan tipe kembalian `Dict[str, tk.Label]`.
+
+Line 847:
+Kode:         card = tk.Frame(self.rule_frame, bg=PANEL_ALT, highlightbackground=BORDER_SOFT,
+Penjelasan: Menetapkan variabel `card` dengan nilai `tk.Frame(self.rule_frame, bg=PANEL_ALT, highlightbackground=BORDER_SOFT, highlightthickness=1)`.
+
+Line 848:
+Kode:                         highlightthickness=1)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 847 (`card = tk.Frame(self.rule_frame, bg=PANEL_ALT, highlightb...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 849:
+Kode:         card.pack(fill="x", pady=(0, 8))
+Penjelasan: Memanggil `card.pack(fill="x", pady=(0, 8))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 850:
+Kode:         inner = tk.Frame(card, bg=PANEL_ALT)
+Penjelasan: Menetapkan variabel `inner` dengan nilai `tk.Frame(card, bg=PANEL_ALT)`.
+
+Line 851:
+Kode:         inner.pack(fill="x", padx=12, pady=10)
+Penjelasan: Memanggil `inner.pack(fill="x", padx=12, pady=10)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 852:
+Kode:         header = tk.Frame(inner, bg=PANEL_ALT)
+Penjelasan: Menetapkan variabel `header` dengan nilai `tk.Frame(inner, bg=PANEL_ALT)`.
+
+Line 853:
+Kode:         header.pack(fill="x")
+Penjelasan: Memanggil `header.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 854:
+Kode:         title = tk.Label(header, text=name, bg=PANEL_ALT, fg=TEXT, font=FONTS["body_bold"])
+Penjelasan: Menetapkan variabel `title` dengan nilai `tk.Label(header, text=name, bg=PANEL_ALT, fg=TEXT, font=FONTS["body_bold"])`.
+
+Line 855:
+Kode:         title.pack(side="left")
+Penjelasan: Memanggil `title.pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 856:
+Kode:         result_pill = pill(header)
+Penjelasan: Menetapkan variabel `result_pill` dengan nilai `pill(header)`.
+
+Line 857:
+Kode:         result_pill.pack(side="right")
+Penjelasan: Memanggil `result_pill.pack(side="right")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 858:
+Kode:         tk.Label(header, text=tag, bg=PANEL_ALT, fg=ACCENT, font=FONTS["caption"]).pack(
+Penjelasan: Memanggil `tk.Label(header, text=tag, bg=PANEL_ALT, fg=ACCENT, font=FONTS["caption"]).pack( side="right", padx=(0, 10))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 859:
+Kode:             side="right", padx=(0, 10))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 858 (`tk.Label(header, text=tag, bg=PANEL_ALT, fg=ACCENT, font=...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 860:
+Kode:         expression = wrap_paragraph(tk.Label(inner, text="", bg=PANEL_ALT, fg=ACCENT,
+Penjelasan: Menetapkan variabel `expression` dengan nilai `wrap_paragraph(tk.Label(inner, text="", bg=PANEL_ALT, fg=ACCENT, font=FONTS["mono"], anchor="w", justify="l...`.
+
+Line 861:
+Kode:                                             font=FONTS["mono"], anchor="w", justify="left"), inner)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 860 (`expression = wrap_paragraph(tk.Label(inner, text="", bg=P...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 862:
+Kode:         expression.pack(fill="x", pady=(6, 4))
+Penjelasan: Memanggil `expression.pack(fill="x", pady=(6, 4))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 863:
+Kode:         values = wrap_paragraph(tk.Label(inner, text="", bg=PANEL_ALT, fg=MUTED,
+Penjelasan: Menetapkan variabel `values` dengan nilai `wrap_paragraph(tk.Label(inner, text="", bg=PANEL_ALT, fg=MUTED, font=FONTS["small"], anchor="w", justify="l...`.
+
+Line 864:
+Kode:                                         font=FONTS["small"], anchor="w", justify="left"), inner)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 863 (`values = wrap_paragraph(tk.Label(inner, text="", bg=PANEL...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 865:
+Kode:         values.pack(fill="x")
+Penjelasan: Memanggil `values.pack(fill="x")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 866:
+Kode:         reason = wrap_paragraph(tk.Label(inner, text="", bg=PANEL_ALT, fg=DIM,
+Penjelasan: Menetapkan variabel `reason` dengan nilai `wrap_paragraph(tk.Label(inner, text="", bg=PANEL_ALT, fg=DIM, font=FONTS["small"], anchor="w", justify="lef...`.
+
+Line 867:
+Kode:                                         font=FONTS["small"], anchor="w", justify="left"), inner)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 866 (`reason = wrap_paragraph(tk.Label(inner, text="", bg=PANEL...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 868:
+Kode:         reason.pack(fill="x", pady=(3, 0))
+Penjelasan: Memanggil `reason.pack(fill="x", pady=(3, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 869:
+Kode:         return {"pill": result_pill, "expr": expression, "values": values, "reason": reason,
+Penjelasan: Mengembalikan hasil ekspresi `{"pill": result_pill, "expr": expression, "values": values, "reason": reason, "title": title}` kepada pemanggil fungsi.
+
+Line 870:
+Kode:                 "title": title}
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 869 (`return {"pill": result_pill, "expr": expression, "values"...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Hubungan antarbaris (fungsi `_build_rule_row`, baris 846-870): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 871:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 872:
+Kode:     # -- interaksi ---------------------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 873:
+Kode:     def on_sensor(self, field: str, value: bool) -> None:
+Penjelasan: Mendefinisikan fungsi `on_sensor` dengan parameter: self, field: str, value: bool dan tipe kembalian `None`.
+
+Line 874:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 875:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 876:
+Kode:         label = next(lbl for f, lbl, _y, _n in SENSOR_ROWS if f == field)
+Penjelasan: Menetapkan variabel `label` dengan nilai `next(lbl for f, lbl, _y, _n in SENSOR_ROWS if f == field)`.
+
+Line 877:
+Kode:         self._apply(lambda: self._set_sensor(field, label, value))
+Penjelasan: Memanggil `self._apply(lambda: self._set_sensor(field, label, value))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_sensor`, baris 873-877): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 878:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 879:
+Kode:     def _set_sensor(self, field: str, label: str, value: bool) -> str:
+Penjelasan: Mendefinisikan fungsi `_set_sensor` dengan parameter: self, field: str, label: str, value: bool dan tipe kembalian `str`.
+
+Line 880:
+Kode:         setattr(self.home.state, field, value)
+Penjelasan: Memanggil `setattr(self.home.state, field, value)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 881:
+Kode:         return f"{label} diubah menjadi {'ON' if value else 'OFF'}."
+Penjelasan: Mengembalikan hasil ekspresi `f"{label} diubah menjadi {'ON' if value else 'OFF'}."` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_set_sensor`, baris 879-881): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 882:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 883:
+Kode:     def on_security_mode(self, value: bool) -> None:
+Penjelasan: Mendefinisikan fungsi `on_security_mode` dengan parameter: self, value: bool dan tipe kembalian `None`.
+
+Line 884:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 885:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 886:
+Kode:         self._apply(lambda: self._set_sensor("security_mode", "Mode keamanan", value))
+Penjelasan: Memanggil `self._apply(lambda: self._set_sensor("security_mode", "Mode keamanan", value))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_security_mode`, baris 883-886): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 887:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 888:
+Kode:     def on_energy_saving(self, value: bool) -> None:
+Penjelasan: Mendefinisikan fungsi `on_energy_saving` dengan parameter: self, value: bool dan tipe kembalian `None`.
+
+Line 889:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 890:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 891:
+Kode:         self._apply(lambda: self._set_sensor("energy_saving_mode", "Mode hemat energi", value))
+Penjelasan: Memanggil `self._apply(lambda: self._set_sensor("energy_saving_mode", "Mode hemat energi", value))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_energy_saving`, baris 888-891): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 892:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 893:
+Kode:     def on_lighting_mode(self) -> None:
+Penjelasan: Mendefinisikan fungsi `on_lighting_mode` dengan parameter: self dan tipe kembalian `None`.
+
+Line 894:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 895:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 896:
+Kode:         mode = LightingMode(self.mode_var.get())
+Penjelasan: Menetapkan variabel `mode` dengan nilai `LightingMode(self.mode_var.get())`.
+
+Line 897:
+Kode:         self._apply(lambda: self._set_lighting_mode(mode))
+Penjelasan: Memanggil `self._apply(lambda: self._set_lighting_mode(mode))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_lighting_mode`, baris 893-897): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 898:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 899:
+Kode:     def on_lighting_mode_value(self, mode_value: str) -> None:
+Penjelasan: Mendefinisikan fungsi `on_lighting_mode_value` dengan parameter: self, mode_value: str dan tipe kembalian `None`. Tujuan: Mengubah mode lampu dari nilai teks (dipakai juga oleh test GUI).
+
+Line 900:
+Kode:         """Mengubah mode lampu dari nilai teks (dipakai juga oleh test GUI)."""
+Penjelasan: Bagian docstring `on_lighting_mode_value`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 901:
+Kode:         self.mode_var.set(mode_value)
+Penjelasan: Memanggil `self.mode_var.set(mode_value)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 902:
+Kode:         self.on_lighting_mode()
+Penjelasan: Memanggil `self.on_lighting_mode()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_lighting_mode_value`, baris 899-902): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Mengubah mode lampu dari nilai teks (dipakai juga oleh test GUI).
+
+Line 903:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 904:
+Kode:     def _set_lighting_mode(self, mode: LightingMode) -> str:
+Penjelasan: Mendefinisikan fungsi `_set_lighting_mode` dengan parameter: self, mode: LightingMode dan tipe kembalian `str`.
+
+Line 905:
+Kode:         previous = self.home.mode
+Penjelasan: Menetapkan variabel `previous` dengan nilai `self.home.mode`.
+
+Line 906:
+Kode:         self.home.mode = mode
+Penjelasan: Menetapkan variabel `self.home.mode` dengan nilai `mode`.
+
+Line 907:
+Kode:         return f"Mode lampu: {previous.value} → {mode.value}."
+Penjelasan: Mengembalikan hasil ekspresi `f"Mode lampu: {previous.value} → {mode.value}."` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_set_lighting_mode`, baris 904-907): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 908:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 909:
+Kode:     def on_strategy(self, which: str, value: bool) -> None:
+Penjelasan: Mendefinisikan fungsi `on_strategy` dengan parameter: self, which: str, value: bool dan tipe kembalian `None`.
+
+Line 910:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 911:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 912:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 913:
+Kode:         def action() -> str:
+Penjelasan: Mendefinisikan fungsi `action` dengan parameter: (tanpa parameter) dan tipe kembalian `str`.
+
+Line 914:
+Kode:             if which == "shutdown":
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `which == "shutdown"` bernilai True.
+
+Line 915:
+Kode:                 self.home.policy.shutdown_enabled = value
+Penjelasan: Menetapkan variabel `self.home.policy.shutdown_enabled` dengan nilai `value`.
+
+Line 916:
+Kode:                 return f"Strategy 1 (shutdown) {'ON' if value else 'OFF'}."
+Penjelasan: Mengembalikan hasil ekspresi `f"Strategy 1 (shutdown) {'ON' if value else 'OFF'}."` kepada pemanggil fungsi.
+
+Line 917:
+Kode:             self.home.policy.limits_enabled = value
+Penjelasan: Menetapkan variabel `self.home.policy.limits_enabled` dengan nilai `value`.
+
+Line 918:
+Kode:             return f"Strategy 2 (batas penggunaan) {'ON' if value else 'OFF'}."
+Penjelasan: Mengembalikan hasil ekspresi `f"Strategy 2 (batas penggunaan) {'ON' if value else 'OFF'}."` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `action`, baris 913-918): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 919:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 920:
+Kode:         self._apply(action)
+Penjelasan: Memanggil `self._apply(action)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_strategy`, baris 909-920): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 921:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 922:
+Kode:     def on_device(self, name: str) -> None:
+Penjelasan: Mendefinisikan fungsi `on_device` dengan parameter: self, name: str dan tipe kembalian `None`.
+
+Line 923:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 924:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 925:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 926:
+Kode:         def action() -> str:
+Penjelasan: Mendefinisikan fungsi `action` dengan parameter: (tanpa parameter) dan tipe kembalian `str`.
+
+Line 927:
+Kode:             device = self.home.manager.find(name)
+Penjelasan: Menetapkan variabel `device` dengan nilai `self.home.manager.find(name)`.
+
+Line 928:
+Kode:             if device.is_on:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `device.is_on` bernilai True.
+
+Line 929:
+Kode:                 if device.spec.category == CATEGORY_ESSENTIAL:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `device.spec.category == CATEGORY_ESSENTIAL` bernilai True.
+
+Line 930:
+Kode:                     return f"Ditolak: {name} perangkat esensial, harus tetap aktif."
+Penjelasan: Mengembalikan hasil ekspresi `f"Ditolak: {name} perangkat esensial, harus tetap aktif."` kepada pemanggil fungsi.
+
+Line 931:
+Kode:                 self.home.manager.turn_off(name)
+Penjelasan: Memanggil `self.home.manager.turn_off(name)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 932:
+Kode:                 return f"{name} dimatikan."
+Penjelasan: Mengembalikan hasil ekspresi `f"{name} dimatikan."` kepada pemanggil fungsi.
+
+Line 933:
+Kode:             decision = request_turn_on(self.home.manager, name, self.home.context(),
+Penjelasan: Menetapkan variabel `decision` dengan nilai `request_turn_on(self.home.manager, name, self.home.context(), self.home.policy)`.
+
+Line 934:
+Kode:                                        self.home.policy)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 933 (`decision = request_turn_on(self.home.manager, name, self....`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 935:
+Kode:             prefix = "Berhasil dinyalakan. " if decision.allowed else "Ditolak. "
+Penjelasan: Menetapkan variabel `prefix` dengan nilai `"Berhasil dinyalakan. " if decision.allowed else "Ditolak. "`.
+
+Line 936:
+Kode:             return prefix + decision.reason
+Penjelasan: Mengembalikan hasil ekspresi `prefix + decision.reason` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `action`, baris 926-936): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 937:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 938:
+Kode:         self._apply(action)
+Penjelasan: Memanggil `self._apply(action)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_device`, baris 922-938): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 939:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 940:
+Kode:     def on_advance(self) -> None:
+Penjelasan: Mendefinisikan fungsi `on_advance` dengan parameter: self dan tipe kembalian `None`.
+
+Line 941:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 942:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 943:
+Kode:         raw = self.minutes_var.get().strip()
+Penjelasan: Menetapkan variabel `raw` dengan nilai `self.minutes_var.get().strip()`.
+
+Line 944:
+Kode:         if not raw.isdigit() or int(raw) <= 0:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `not raw.isdigit() or int(raw) <= 0` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 945:
+Kode:             messagebox.showwarning("Waktu simulasi", "Masukkan jumlah menit (bilangan bulat > 0).",
+Penjelasan: Memanggil `messagebox.showwarning("Waktu simulasi", "Masukkan jumlah menit (bilangan bulat > 0).", parent=self.root)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 946:
+Kode:                                    parent=self.root)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 945 (`messagebox.showwarning("Waktu simulasi", "Masukkan jumlah...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 947:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 948:
+Kode:         minutes = min(int(raw), 1440)
+Penjelasan: Menetapkan variabel `minutes` dengan nilai `min(int(raw), 1440)`.
+
+Line 949:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 950:
+Kode:         def action() -> str:
+Penjelasan: Mendefinisikan fungsi `action` dengan parameter: (tanpa parameter) dan tipe kembalian `str`.
+
+Line 951:
+Kode:             for _ in range(minutes):
+Penjelasan: Perulangan for: variabel `_` mengambil tiap elemen dari `range(minutes)`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 952:
+Kode:                 self.home.manager.advance_minutes(1)
+Penjelasan: Memanggil `self.home.manager.advance_minutes(1)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 953:
+Kode:                 for message in self.home.refresh():
+Penjelasan: Perulangan for: variabel `message` mengambil tiap elemen dari `self.home.refresh()`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 954:
+Kode:                     self._log(message)
+Penjelasan: Memanggil `self._log(message)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 955:
+Kode:             return f"Waktu simulasi dimajukan {minutes} menit."
+Penjelasan: Mengembalikan hasil ekspresi `f"Waktu simulasi dimajukan {minutes} menit."` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `action`, baris 950-955): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 956:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 957:
+Kode:         self._apply(action)
+Penjelasan: Memanggil `self._apply(action)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_advance`, baris 940-957): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 958:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 959:
+Kode:     def on_new_day(self) -> None:
+Penjelasan: Mendefinisikan fungsi `on_new_day` dengan parameter: self dan tipe kembalian `None`.
+
+Line 960:
+Kode:         if self._suppress:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `self._suppress` bernilai True.
+
+Line 961:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 962:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 963:
+Kode:         def action() -> str:
+Penjelasan: Mendefinisikan fungsi `action` dengan parameter: (tanpa parameter) dan tipe kembalian `str`.
+
+Line 964:
+Kode:             self.home.manager.reset_day()
+Penjelasan: Memanggil `self.home.manager.reset_day()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 965:
+Kode:             return "Hari simulasi baru: penghitung harian di-reset."
+Penjelasan: Mengembalikan hasil ekspresi `"Hari simulasi baru: penghitung harian di-reset."` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `action`, baris 963-965): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 966:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 967:
+Kode:         self._apply(action)
+Penjelasan: Memanggil `self._apply(action)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_new_day`, baris 959-967): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 968:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 969:
+Kode:     def on_reset(self) -> None:
+Penjelasan: Mendefinisikan fungsi `on_reset` dengan parameter: self dan tipe kembalian `None`.
+
+Line 970:
+Kode:         if not messagebox.askyesno(
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `not messagebox.askyesno( "Reset simulasi", "Kembalikan semua sensor, mode, dan perangkat ke kondisi awal?\n...` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 971:
+Kode:                 "Reset simulasi",
+Penjelasan: Lanjutan header yang dimulai pada baris 970: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 972:
+Kode:                 "Kembalikan semua sensor, mode, dan perangkat ke kondisi awal?\n"
+Penjelasan: Lanjutan header yang dimulai pada baris 970: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 973:
+Kode:                 "Perubahan yang belum disimpan pada config akan hilang dari sesi ini.",
+Penjelasan: Lanjutan header yang dimulai pada baris 970: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 974:
+Kode:                 parent=self.root):
+Penjelasan: Lanjutan header yang dimulai pada baris 970: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 975:
+Kode:             return
+Penjelasan: Keluar dari fungsi tanpa nilai (None).
+
+Line 976:
+Kode:         self.home = self._new_home()
+Penjelasan: Menetapkan variabel `self.home` dengan nilai `self._new_home()`.
+
+Line 977:
+Kode:         self._rebuild_device_rows()
+Penjelasan: Memanggil `self._rebuild_device_rows()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 978:
+Kode:         self._log("Simulasi di-reset ke kondisi awal.")
+Penjelasan: Memanggil `self._log("Simulasi di-reset ke kondisi awal.")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 979:
+Kode:         self.refresh_all()
+Penjelasan: Memanggil `self.refresh_all()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `on_reset`, baris 969-979): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 980:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 981:
+Kode:     def select_operator(self, name: str) -> None:
+Penjelasan: Mendefinisikan fungsi `select_operator` dengan parameter: self, name: str dan tipe kembalian `None`.
+
+Line 982:
+Kode:         self.operator_name = name
+Penjelasan: Menetapkan variabel `self.operator_name` dengan nilai `name`.
+
+Line 983:
+Kode:         self._render_operator()
+Penjelasan: Memanggil `self._render_operator()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `select_operator`, baris 981-983): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 984:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 985:
+Kode:     def toggle_input(self, which: str) -> None:
+Penjelasan: Mendefinisikan fungsi `toggle_input` dengan parameter: self, which: str dan tipe kembalian `None`.
+
+Line 986:
+Kode:         if which == "A":
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `which == "A"` bernilai True.
+
+Line 987:
+Kode:             self.input_a = not self.input_a
+Penjelasan: Menetapkan variabel `self.input_a` dengan nilai `not self.input_a`. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 988:
+Kode:         else:
+Penjelasan: Cabang else: dijalankan bila semua kondisi if/elif/for di atasnya tidak terpenuhi.
+
+Line 989:
+Kode:             self.input_b = not self.input_b
+Penjelasan: Menetapkan variabel `self.input_b` dengan nilai `not self.input_b`. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 990:
+Kode:         self._render_operator()
+Penjelasan: Memanggil `self._render_operator()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `toggle_input`, baris 985-990): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 991:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 992:
+Kode:     def _render_operator(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_render_operator` dengan parameter: self dan tipe kembalian `None`.
+
+Line 993:
+Kode:         name = self.operator_name
+Penjelasan: Menetapkan variabel `name` dengan nilai `self.operator_name`.
+
+Line 994:
+Kode:         arity = operator_arity(name)
+Penjelasan: Menetapkan variabel `arity` dengan nilai `operator_arity(name)`.
+
+Line 995:
+Kode:         for key, chip in self.operator_buttons.items():
+Penjelasan: Perulangan for: variabel `(key, chip)` mengambil tiap elemen dari `self.operator_buttons.items()`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 996:
+Kode:             active = key == name
+Penjelasan: Menetapkan variabel `active` dengan nilai `key == name`.
+
+Line 997:
+Kode:             chip.configure(bg=ACCENT_SOFT if active else PANEL_ALT,
+Penjelasan: Memanggil `chip.configure(bg=ACCENT_SOFT if active else PANEL_ALT, fg=ACCENT if active else MUTED)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 998:
+Kode:                            fg=ACCENT if active else MUTED)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 997 (`chip.configure(bg=ACCENT_SOFT if active else PANEL_ALT,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 999:
+Kode:         self.input_a_label.configure(text="1" if self.input_a else "0",
+Penjelasan: Memanggil `self.input_a_label.configure(text="1" if self.input_a else "0", fg=ACCENT if self.input_a else DIM)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1000:
+Kode:                                      fg=ACCENT if self.input_a else DIM)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 999 (`self.input_a_label.configure(text="1" if self.input_a els...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1001:
+Kode:         if arity == 1:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `arity == 1` bernilai True.
+
+Line 1002:
+Kode:             self.input_b_label.pack_forget()
+Penjelasan: Memanggil `self.input_b_label.pack_forget()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1003:
+Kode:             self.input_b_button.pack_forget()
+Penjelasan: Memanggil `self.input_b_button.pack_forget()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1004:
+Kode:         else:
+Penjelasan: Cabang else: dijalankan bila semua kondisi if/elif/for di atasnya tidak terpenuhi.
+
+Line 1005:
+Kode:             self.input_b_label.pack(side="left")
+Penjelasan: Memanggil `self.input_b_label.pack(side="left")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1006:
+Kode:             self.input_b_button.pack(side="left", padx=(2, 0))
+Penjelasan: Memanggil `self.input_b_button.pack(side="left", padx=(2, 0))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1007:
+Kode:             self.input_b_label.configure(text="1" if self.input_b else "0",
+Penjelasan: Memanggil `self.input_b_label.configure(text="1" if self.input_b else "0", fg=ACCENT if self.input_b else DIM)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1008:
+Kode:                                          fg=ACCENT if self.input_b else DIM)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1007 (`self.input_b_label.configure(text="1" if self.input_b els...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1009:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1010:
+Kode:         args = (self.input_a,) if arity == 1 else (self.input_a, self.input_b)
+Penjelasan: Menetapkan variabel `args` dengan nilai `(self.input_a,) if arity == 1 else (self.input_a, self.input_b)`.
+
+Line 1011:
+Kode:         result = evaluate_operator(name, *args)
+Penjelasan: Menetapkan variabel `result` dengan nilai `evaluate_operator(name, *args)`.
+
+Line 1012:
+Kode:         shown = ", ".join(str(int(v)) for v in args)
+Penjelasan: Menetapkan variabel `shown` dengan nilai `", ".join(str(int(v)) for v in args)`.
+
+Line 1013:
+Kode:         self.output_label.configure(
+Penjelasan: Memanggil `self.output_label.configure( text=f"{name}({shown}) = {int(result)}", fg=OK if result else DANGER)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1014:
+Kode:             text=f"{name}({shown}) = {int(result)}",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1013 (`self.output_label.configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1015:
+Kode:             fg=OK if result else DANGER)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1013 (`self.output_label.configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1016:
+Kode:         self.operator_note.configure(text=OPERATOR_INFO[name])
+Penjelasan: Memanggil `self.operator_note.configure(text=OPERATOR_INFO[name])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1017:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1018:
+Kode:         columns = ("A", "OUT") if arity == 1 else ("A", "B", "OUT")
+Penjelasan: Menetapkan variabel `columns` dengan nilai `("A", "OUT") if arity == 1 else ("A", "B", "OUT")`.
+
+Line 1019:
+Kode:         self.truth_table.configure(columns=columns)
+Penjelasan: Memanggil `self.truth_table.configure(columns=columns)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1020:
+Kode:         for column in columns:
+Penjelasan: Perulangan for: variabel `column` mengambil tiap elemen dari `columns`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 1021:
+Kode:             self.truth_table.heading(column, text=column)
+Penjelasan: Memanggil `self.truth_table.heading(column, text=column)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1022:
+Kode:             self.truth_table.column(column, width=52 if column != "OUT" else 72,
+Penjelasan: Memanggil `self.truth_table.column(column, width=52 if column != "OUT" else 72, minwidth=44, stretch=False, anchor="ce...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1023:
+Kode:                                     minwidth=44, stretch=False, anchor="center")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1022 (`self.truth_table.column(column, width=52 if column != "OU...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1024:
+Kode:         self.truth_table.delete(*self.truth_table.get_children())
+Penjelasan: Memanggil `self.truth_table.delete(*self.truth_table.get_children())` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1025:
+Kode:         for index, (inputs, output) in enumerate(truth_table(name)):
+Penjelasan: Perulangan for: variabel `(index, (inputs, output))` mengambil tiap elemen dari `enumerate(truth_table(name))`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 1026:
+Kode:             row_values = tuple(str(int(v)) for v in inputs) + (str(int(output)),)
+Penjelasan: Menetapkan variabel `row_values` dengan nilai `tuple(str(int(v)) for v in inputs) + (str(int(output)),)`.
+
+Line 1027:
+Kode:             tag = "active" if inputs == args else ""
+Penjelasan: Menetapkan variabel `tag` dengan nilai `"active" if inputs == args else ""`.
+
+Line 1028:
+Kode:             self.truth_table.insert("", "end", iid=f"row{index}", values=row_values, tags=(tag,))
+Penjelasan: Memanggil `self.truth_table.insert("", "end", iid=f"row{index}", values=row_values, tags=(tag,))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `_render_operator`, baris 992-1028): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 1029:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1030:
+Kode:     def update_logic(self) -> None:
+Penjelasan: Mendefinisikan fungsi `update_logic` dengan parameter: self dan tipe kembalian `None`. Tujuan: Memetakan state simulasi ke rumus Boolean yang benar-benar dipakai kode.
+
+Line 1031:
+Kode:         """Memetakan state simulasi ke rumus Boolean yang benar-benar dipakai kode."""
+Penjelasan: Bagian docstring `update_logic`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 1032:
+Kode:         self._render_operator()
+Penjelasan: Memanggil `self._render_operator()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1033:
+Kode:         home = self.home
+Penjelasan: Menetapkan variabel `home` dengan nilai `self.home`.
+
+Line 1034:
+Kode:         state = home.state
+Penjelasan: Menetapkan variabel `state` dengan nilai `home.state`.
+
+Line 1035:
+Kode:         context = home.context()
+Penjelasan: Menetapkan variabel `context` dengan nilai `home.context()`.
+
+Line 1036:
+Kode:         security = evaluate_security(state.security_mode, state.door_open, state.motion_detected)
+Penjelasan: Menetapkan variabel `security` dengan nilai `evaluate_security(state.security_mode, state.door_open, state.motion_detected)`.
+
+Line 1037:
+Kode:         lighting = evaluate_lighting(home.mode, state.occupied, state.dark)
+Penjelasan: Menetapkan variabel `lighting` dengan nilai `evaluate_lighting(home.mode, state.occupied, state.dark)`.
+
+Line 1038:
+Kode:         mismatch = door_mismatch(state)
+Penjelasan: Menetapkan variabel `mismatch` dengan nilai `door_mismatch(state)`.
+
+Line 1039:
+Kode:         quiet = no_activity(state)
+Penjelasan: Menetapkan variabel `quiet` dengan nilai `no_activity(state)`.
+
+Line 1040:
+Kode:         incomplete = diagnostics_incomplete(state)
+Penjelasan: Menetapkan variabel `incomplete` dengan nilai `diagnostics_incomplete(state)`.
+
+Line 1041:
+Kode:         allowed_nonessential = nonessential_allowed(context, home.policy)
+Penjelasan: Menetapkan variabel `allowed_nonessential` dengan nilai `nonessential_allowed(context, home.policy)`.
+
+Line 1042:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1043:
+Kode:         bool_text = lambda v: "TRUE (1)" if v else "FALSE (0)"
+Penjelasan: Menetapkan variabel `bool_text` dengan nilai `lambda v: "TRUE (1)" if v else "FALSE (0)"`.
+
+Line 1044:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1045:
+Kode:         rules = [
+Penjelasan: Menetapkan variabel `rules` dengan nilai `[ ("Alarm keamanan", "security · AND · OR", "alarm_active = security_mode AND (door_open OR motion_detected...`.
+
+Line 1046:
+Kode:             ("Alarm keamanan", "security · AND · OR",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1047:
+Kode:              "alarm_active = security_mode AND (door_open OR motion_detected)",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1048:
+Kode:              f"security_mode={int(state.security_mode)}  door_open={int(state.door_open)}  "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1049:
+Kode:              f"motion_detected={int(state.motion_detected)}\n"
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1050:
+Kode:              f"activity_detected = {int(security.activity_detected)}  →  "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1051:
+Kode:              f"alarm_active = {bool_text(security.alarm_active)}",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1052:
+Kode:              security.reason),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1053:
+Kode:             ("Lampu otomatis (AUTO)", "lighting · AND",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1054:
+Kode:              "lamp_on = occupied AND dark    (dipakai hanya saat mode AUTO)",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1055:
+Kode:              f"mode={home.mode.value}  occupied={int(state.occupied)}  dark={int(state.dark)}\n"
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1056:
+Kode:              f"auto_decision = {bool_text(lighting.auto_decision)}  →  "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1057:
+Kode:              f"lamp_on = {bool_text(lighting.lamp_on)}",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1058:
+Kode:              lighting.reason),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1059:
+Kode:             ("Diagnostik sensor pintu", "sensors · XOR",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1060:
+Kode:              "door_mismatch = door_open XOR door_open_redundant",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1061:
+Kode:              f"door_open={int(state.door_open)}  door_open_redundant={int(state.door_open_redundant)}"
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1062:
+Kode:              f"  →  door_mismatch = {bool_text(mismatch)}",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1063:
+Kode:              "TRUE berarti kedua sensor pintu memberi hasil berbeda; ini penanda untuk diperiksa, "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1064:
+Kode:              "bukan bukti sensor tertentu rusak. Nilai ini tidak memicu aktuator."),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1065:
+Kode:             ("Deteksi tidak ada aktivitas", "sensors · NOR",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1066:
+Kode:              "no_activity = NOR(door_open, motion_detected)",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1067:
+Kode:              f"door_open={int(state.door_open)}  motion_detected={int(state.motion_detected)}"
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1068:
+Kode:              f"  →  no_activity = {bool_text(quiet)}",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1069:
+Kode:              "TRUE berarti pintu tertutup dan tidak ada gerakan: kondisi rumah benar-benar sepi."),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1070:
+Kode:             ("Kelengkapan diagnostik", "sensors · NAND · NOT",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1071:
+Kode:              "diagnostics_incomplete = NAND(NOT door_mismatch, motion_sensor_online)",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1072:
+Kode:              f"door_consistent={int(not mismatch)}  motion_sensor_online="
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1073:
+Kode:              f"{int(state.motion_sensor_online)}  →  "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1074:
+Kode:              f"diagnostics_incomplete = {bool_text(incomplete)}",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1075:
+Kode:              "TRUE berarti tidak semua kondisi diagnostik terpenuhi (sensor pintu tidak konsisten "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1076:
+Kode:              "atau sensor gerak offline)."),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1077:
+Kode:             ("Shutdown Non-essential (Strategy 1)", "energy · AND · NOT",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1078:
+Kode:              "nonessential_allowed = occupied AND NOT energy_saving_mode",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1079:
+Kode:              f"occupied={int(context.occupied)}  energy_saving_mode="
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1080:
+Kode:              f"{int(context.energy_saving_mode)}  shutdown_enabled="
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1081:
+Kode:              f"{int(home.policy.shutdown_enabled)}\n"
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1082:
+Kode:              f"nonessential_allowed = {bool_text(allowed_nonessential)}",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1083:
+Kode:              "Bila TRUE, perangkat Non-essential boleh menyala. Bila FALSE, perangkat "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1084:
+Kode:              "Non-essential dimatikan otomatis oleh enforce_policy()."),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1085:
+Kode:             ("Batas penggunaan (Strategy 2)", "energy · OR",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1086:
+Kode:              "usage_blocked = duration_limit OR frequency_limit OR inactivity_exceeded",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1087:
+Kode:              self._usage_summary(),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1088:
+Kode:              "Ketiga flag berasal dari usage_flags(): data numerik (menit, jumlah aktivasi) "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1089:
+Kode:              "dikonversi menjadi Boolean sebelum dievaluasi."),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1090:
+Kode:             ("Perangkat Conditional", "energy · identity",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1091:
+Kode:              "allowed = condition_met(condition, context)   # 'lamp' | 'occupied'",
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1092:
+Kode:              self._conditional_summary(context),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1093:
+Kode:              "Perangkat Conditional hanya mengikuti kondisinya sendiri; tidak terkena "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1094:
+Kode:              "Strategy 1 maupun Strategy 2."),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1095:
+Kode:         ]
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1045 (`rules = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1096:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1097:
+Kode:         while len(self.rule_widgets) < len(rules):
+Penjelasan: Perulangan while: blok di bawahnya diulang selama `len(self.rule_widgets) < len(rules)` bernilai True.
+
+Line 1098:
+Kode:             self.rule_widgets.append(self._build_rule_row("", ""))
+Penjelasan: Memanggil `self.rule_widgets.append(self._build_rule_row("", ""))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1099:
+Kode:         for widget, (name, tag, expression, values, reason) in zip(self.rule_widgets, rules):
+Penjelasan: Perulangan for: variabel `(widget, (name, tag, expression, values, reason))` mengambil tiap elemen dari `zip(self.rule_widgets, rules)`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 1100:
+Kode:             widget["title"].configure(text=name)
+Penjelasan: Memanggil `widget["title"].configure(text=name)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1101:
+Kode:             widget["expr"].configure(text=expression)
+Penjelasan: Memanggil `widget["expr"].configure(text=expression)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1102:
+Kode:             widget["values"].configure(text=values)
+Penjelasan: Memanggil `widget["values"].configure(text=values)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1103:
+Kode:             widget["reason"].configure(text=reason)
+Penjelasan: Memanggil `widget["reason"].configure(text=reason)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1104:
+Kode:             result_text, ok = self._rule_result(name, security, lighting, mismatch, quiet,
+Penjelasan: Menetapkan variabel `(result_text, ok)` dengan nilai `self._rule_result(name, security, lighting, mismatch, quiet, incomplete, allowed_nonessential, context)`.
+
+Line 1105:
+Kode:                                                 incomplete, allowed_nonessential, context)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1104 (`result_text, ok = self._rule_result(name, security, light...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1106:
+Kode:             set_pill(widget["pill"], result_text,
+Penjelasan: Memanggil `set_pill(widget["pill"], result_text, OK if ok else MUTED, OK_SOFT if ok else NEUTRAL_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1107:
+Kode:                      OK if ok else MUTED, OK_SOFT if ok else NEUTRAL_SOFT)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1106 (`set_pill(widget["pill"], result_text,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1108:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1109:
+Kode:         stop = self._next_action(context, security, lighting)
+Penjelasan: Menetapkan variabel `stop` dengan nilai `self._next_action(context, security, lighting)`.
+
+Line 1110:
+Kode:         self.chain_note.configure(
+Penjelasan: Memanggil `self.chain_note.configure( text="Contoh alur saat ini: " + stop)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1111:
+Kode:             text="Contoh alur saat ini: " + stop)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1110 (`self.chain_note.configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Hubungan antarbaris (fungsi `update_logic`, baris 1030-1111): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Memetakan state simulasi ke rumus Boolean yang benar-benar dipakai kode.
+
+Line 1112:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1113:
+Kode:     def _rule_result(self, name, security, lighting, mismatch, quiet, incomplete,
+Penjelasan: Mendefinisikan fungsi `_rule_result` dengan parameter: self, name, security, lighting, mismatch, quiet, incomplete, allowed_nonessential, context dan tipe kembalian `Tuple[str, bool]`.
+
+Line 1114:
+Kode:                      allowed_nonessential, context) -> Tuple[str, bool]:
+Penjelasan: Lanjutan header yang dimulai pada baris 1113: bagian parameter/kondisi yang ditulis lebih dari satu baris.
+
+Line 1115:
+Kode:         mapping = {
+Penjelasan: Menetapkan variabel `mapping` dengan nilai `{ "Alarm keamanan": (security.alarm_active, "ALARM AKTIF", "ALARM MATI"), "Lampu otomatis (AUTO)": (lightin...`.
+
+Line 1116:
+Kode:             "Alarm keamanan": (security.alarm_active, "ALARM AKTIF", "ALARM MATI"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1117:
+Kode:             "Lampu otomatis (AUTO)": (lighting.lamp_on, "LAMPU ON", "LAMPU OFF"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1118:
+Kode:             "Diagnostik sensor pintu": (mismatch, "TIDAK KONSISTEN", "KONSISTEN"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1119:
+Kode:             "Deteksi tidak ada aktivitas": (quiet, "RUMAH SEPI", "ADA AKTIVITAS"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1120:
+Kode:             "Kelengkapan diagnostik": (incomplete, "PERLU DIPERIKSA", "LENGKAP"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1121:
+Kode:             "Shutdown Non-essential (Strategy 1)": (allowed_nonessential,
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1122:
+Kode:                                                     "DIIZINKAN", "DIBLOKIR"),
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1123:
+Kode:         }
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1115 (`mapping = {`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1124:
+Kode:         if name in mapping:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `name in mapping` bernilai True.
+
+Line 1125:
+Kode:             value, yes, no = mapping[name]
+Penjelasan: Menetapkan variabel `(value, yes, no)` dengan nilai `mapping[name]`.
+
+Line 1126:
+Kode:             return (yes if value else no, value)
+Penjelasan: Mengembalikan hasil ekspresi `(yes if value else no, value)` kepada pemanggil fungsi.
+
+Line 1127:
+Kode:         if name == "Batas penggunaan (Strategy 2)":
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `name == "Batas penggunaan (Strategy 2)"` bernilai True.
+
+Line 1128:
+Kode:             blocked = [d for d in self.home.manager.devices
+Penjelasan: Menetapkan variabel `blocked` dengan nilai `[d for d in self.home.manager.devices if self._is_nonessential(d) and any(usage_flags(d, activation=True))]`.
+
+Line 1129:
+Kode:                        if self._is_nonessential(d)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1128 (`blocked = [d for d in self.home.manager.devices`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1130:
+Kode:                        and any(usage_flags(d, activation=True))]
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1128 (`blocked = [d for d in self.home.manager.devices`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 1131:
+Kode:             return (f"{len(blocked)} DIBLOKIR" if blocked else "TIDAK ADA",
+Penjelasan: Mengembalikan hasil ekspresi `(f"{len(blocked)} DIBLOKIR" if blocked else "TIDAK ADA", not blocked)` kepada pemanggil fungsi.
+
+Line 1132:
+Kode:                     not blocked)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1131 (`return (f"{len(blocked)} DIBLOKIR" if blocked else "TIDAK...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 1133:
+Kode:         # Perangkat Conditional
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 1134:
+Kode:         devices = [d for d in self.home.manager.devices
+Penjelasan: Menetapkan variabel `devices` dengan nilai `[d for d in self.home.manager.devices if d.spec.category == CATEGORY_CONDITIONAL]`.
+
+Line 1135:
+Kode:                    if d.spec.category == CATEGORY_CONDITIONAL]
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1134 (`devices = [d for d in self.home.manager.devices`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1136:
+Kode:         ready = [d for d in devices if em.condition_met(d.spec.condition, context)]
+Penjelasan: Menetapkan variabel `ready` dengan nilai `[d for d in devices if em.condition_met(d.spec.condition, context)]`.
+
+Line 1137:
+Kode:         return (f"{len(ready)}/{len(devices)} SIAP", bool(devices) and len(ready) == len(devices))
+Penjelasan: Mengembalikan hasil ekspresi `(f"{len(ready)}/{len(devices)} SIAP", bool(devices) and len(ready) == len(devices))` kepada pemanggil fungsi. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Hubungan antarbaris (fungsi `_rule_result`, baris 1113-1137): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 1138:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1139:
+Kode:     @staticmethod
+Penjelasan: Dekorator `@staticmethod`: memodifikasi class/fungsi di bawahnya (mis. membuat dataclass).
+
+Line 1140:
+Kode:     def _is_nonessential(device: Appliance) -> bool:
+Penjelasan: Mendefinisikan fungsi `_is_nonessential` dengan parameter: device: Appliance dan tipe kembalian `bool`.
+
+Line 1141:
+Kode:         return device.spec.category == CATEGORY_NON_ESSENTIAL
+Penjelasan: Mengembalikan hasil ekspresi `device.spec.category == CATEGORY_NON_ESSENTIAL` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_is_nonessential`, baris 1140-1141): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 1142:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1143:
+Kode:     def _usage_summary(self) -> str:
+Penjelasan: Mendefinisikan fungsi `_usage_summary` dengan parameter: self dan tipe kembalian `str`.
+
+Line 1144:
+Kode:         lines = []
+Penjelasan: Menetapkan variabel `lines` dengan nilai `[]`.
+
+Line 1145:
+Kode:         for device in self.home.manager.devices:
+Penjelasan: Perulangan for: variabel `device` mengambil tiap elemen dari `self.home.manager.devices`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 1146:
+Kode:             if not self._is_nonessential(device):
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `not self._is_nonessential(device)` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 1147:
+Kode:                 continue
+Penjelasan: Melanjutkan ke iterasi berikutnya pada perulangan terdekat.
+
+Line 1148:
+Kode:             duration, frequency, inactivity = usage_flags(device, activation=True)
+Penjelasan: Menetapkan variabel `(duration, frequency, inactivity)` dengan nilai `usage_flags(device, activation=True)`.
+
+Line 1149:
+Kode:             lines.append(f"{device.spec.name}: durasi={int(duration)} "
+Penjelasan: Memanggil `lines.append(f"{device.spec.name}: durasi={int(duration)} " f"frekuensi={int(frequency)} inaktivitas={int(i...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1150:
+Kode:                          f"frekuensi={int(frequency)} inaktivitas={int(inactivity)}  →  "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1149 (`lines.append(f"{device.spec.name}: durasi={int(duration)} "`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1151:
+Kode:                          f"usage_blocked={int(duration or frequency or inactivity)} "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1149 (`lines.append(f"{device.spec.name}: durasi={int(duration)} "`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1152:
+Kode:                          f"(menit={device.minutes_today}, aktivasi={device.activations_today}, "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1149 (`lines.append(f"{device.spec.name}: durasi={int(duration)} "`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1153:
+Kode:                          f"idle={device.idle_minutes})")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1149 (`lines.append(f"{device.spec.name}: durasi={int(duration)} "`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1154:
+Kode:         return "\n".join(lines) if lines else "Tidak ada perangkat Non-essential pada konfigurasi."
+Penjelasan: Mengembalikan hasil ekspresi `"\n".join(lines) if lines else "Tidak ada perangkat Non-essential pada konfigurasi."` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_usage_summary`, baris 1143-1154): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 1155:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1156:
+Kode:     def _conditional_summary(self, context) -> str:
+Penjelasan: Mendefinisikan fungsi `_conditional_summary` dengan parameter: self, context dan tipe kembalian `str`.
+
+Line 1157:
+Kode:         lines = []
+Penjelasan: Menetapkan variabel `lines` dengan nilai `[]`.
+
+Line 1158:
+Kode:         for device in self.home.manager.devices:
+Penjelasan: Perulangan for: variabel `device` mengambil tiap elemen dari `self.home.manager.devices`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 1159:
+Kode:             if device.spec.category != CATEGORY_CONDITIONAL:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `device.spec.category != CATEGORY_CONDITIONAL` bernilai True.
+
+Line 1160:
+Kode:                 continue
+Penjelasan: Melanjutkan ke iterasi berikutnya pada perulangan terdekat.
+
+Line 1161:
+Kode:             met = em.condition_met(device.spec.condition, context)
+Penjelasan: Menetapkan variabel `met` dengan nilai `em.condition_met(device.spec.condition, context)`.
+
+Line 1162:
+Kode:             lines.append(f"{device.spec.name}: condition='{device.spec.condition}'  →  "
+Penjelasan: Memanggil `lines.append(f"{device.spec.name}: condition='{device.spec.condition}' → " f"terpenuhi={int(met)}")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1163:
+Kode:                          f"terpenuhi={int(met)}")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1162 (`lines.append(f"{device.spec.name}: condition='{device.spe...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1164:
+Kode:         return "\n".join(lines) if lines else "Tidak ada perangkat Conditional pada konfigurasi."
+Penjelasan: Mengembalikan hasil ekspresi `"\n".join(lines) if lines else "Tidak ada perangkat Conditional pada konfigurasi."` kepada pemanggil fungsi.
+
+Hubungan antarbaris (fungsi `_conditional_summary`, baris 1156-1164): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 1165:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1166:
+Kode:     def _next_action(self, context, security, lighting) -> str:
+Penjelasan: Mendefinisikan fungsi `_next_action` dengan parameter: self, context, security, lighting dan tipe kembalian `str`.
+
+Line 1167:
+Kode:         if security.alarm_active:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `security.alarm_active` bernilai True.
+
+Line 1168:
+Kode:             return ("sensor mendeteksi aktivitas → alarm_active = TRUE → "
+Penjelasan: Mengembalikan hasil ekspresi `"sensor mendeteksi aktivitas → alarm_active = TRUE → " "sistem menandai status ALARM AKTIF di dashboard."` kepada pemanggil fungsi.
+
+Line 1169:
+Kode:                     "sistem menandai status ALARM AKTIF di dashboard.")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1168 (`return ("sensor mendeteksi aktivitas → alarm_active = TRU...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1170:
+Kode:         if lighting.lamp_on:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `lighting.lamp_on` bernilai True.
+
+Line 1171:
+Kode:             return ("occupied AND dark → lamp_on = TRUE → Main Lighting dinyalakan otomatis "
+Penjelasan: Mengembalikan hasil ekspresi `"occupied AND dark → lamp_on = TRUE → Main Lighting dinyalakan otomatis " "oleh refresh()."` kepada pemanggil fungsi.
+
+Line 1172:
+Kode:                     "oleh refresh().")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1171 (`return ("occupied AND dark → lamp_on = TRUE → Main Lighti...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1173:
+Kode:         if not nonessential_allowed(context, self.home.policy):
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `not nonessential_allowed(context, self.home.policy)` bernilai True. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 1174:
+Kode:             return ("occupied AND NOT energy_saving_mode = FALSE → perangkat Non-essential "
+Penjelasan: Mengembalikan hasil ekspresi `"occupied AND NOT energy_saving_mode = FALSE → perangkat Non-essential " "dimatikan otomatis."` kepada pemanggil fungsi.
+
+Line 1175:
+Kode:                     "dimatikan otomatis.")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1174 (`return ("occupied AND NOT energy_saving_mode = FALSE → pe...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1176:
+Kode:         return ("semua input saat ini menghasilkan kondisi aman; tidak ada aktuator yang "
+Penjelasan: Mengembalikan hasil ekspresi `"semua input saat ini menghasilkan kondisi aman; tidak ada aktuator yang " "berubah pada evaluasi terakhir."` kepada pemanggil fungsi.
+
+Line 1177:
+Kode:                 "berubah pada evaluasi terakhir.")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1176 (`return ("semua input saat ini menghasilkan kondisi aman; ...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Hubungan antarbaris (fungsi `_next_action`, baris 1166-1177): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 1178:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1179:
+Kode:     # -- sinkronisasi tampilan ---------------------------------------------
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 1180:
+Kode:     def refresh_all(self) -> None:
+Penjelasan: Mendefinisikan fungsi `refresh_all` dengan parameter: self dan tipe kembalian `None`. Tujuan: Menarik ulang state dari simulasi lalu memperbarui seluruh tampilan.
+
+Line 1181:
+Kode:         """Menarik ulang state dari simulasi lalu memperbarui seluruh tampilan."""
+Penjelasan: Bagian docstring `refresh_all`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 1182:
+Kode:         self._suppress = True
+Penjelasan: Menetapkan variabel `self._suppress` dengan nilai `True`.
+
+Line 1183:
+Kode:         try:
+Penjelasan: Awal blok try: kode di bawahnya dijalankan dan kesalahan yang mungkin muncul ditangkap oleh blok except. Exception handling: menangani atau melaporkan kesalahan agar program tidak berhenti mendadak.
+
+Line 1184:
+Kode:             self._sync_settings()
+Penjelasan: Memanggil `self._sync_settings()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1185:
+Kode:         finally:
+Penjelasan: Blok finally: selalu dijalankan setelah try/except.
+
+Line 1186:
+Kode:             self._suppress = False
+Penjelasan: Menetapkan variabel `self._suppress` dengan nilai `False`.
+
+Line 1187:
+Kode:         self.update_dashboard()
+Penjelasan: Memanggil `self.update_dashboard()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1188:
+Kode:         self.update_logic()
+Penjelasan: Memanggil `self.update_logic()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1189:
+Kode:         coverage = f"{sum(1 for d in self.home.manager.devices if d.is_on)}/"\
+Penjelasan: Menetapkan variabel `coverage` dengan nilai `f"{sum(1 for d in self.home.manager.devices if d.is_on)}/"\ f"{len(self.home.manager.devices)} perangkat ak...`.
+
+Line 1190:
+Kode:                    f"{len(self.home.manager.devices)} perangkat aktif\n"\
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1189 (`coverage = f"{sum(1 for d in self.home.manager.devices if...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1191:
+Kode:                    f"Mode lampu: {self.home.mode.value}\n"\
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1189 (`coverage = f"{sum(1 for d in self.home.manager.devices if...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1192:
+Kode:                    f"Keamanan: {'ON' if self.home.state.security_mode else 'OFF'}"
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1189 (`coverage = f"{sum(1 for d in self.home.manager.devices if...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1193:
+Kode:         self.footer_state.configure(text=coverage)
+Penjelasan: Memanggil `self.footer_state.configure(text=coverage)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `refresh_all`, baris 1180-1193): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Menarik ulang state dari simulasi lalu memperbarui seluruh tampilan.
+
+Line 1194:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1195:
+Kode:     def _sync_settings(self) -> None:
+Penjelasan: Mendefinisikan fungsi `_sync_settings` dengan parameter: self dan tipe kembalian `None`.
+
+Line 1196:
+Kode:         home = self.home
+Penjelasan: Menetapkan variabel `home` dengan nilai `self.home`.
+
+Line 1197:
+Kode:         state = home.state
+Penjelasan: Menetapkan variabel `state` dengan nilai `home.state`.
+
+Line 1198:
+Kode:         for field, _label, _yes, _no in SENSOR_ROWS:
+Penjelasan: Perulangan for: variabel `(field, _label, _yes, _no)` mengambil tiap elemen dari `SENSOR_ROWS`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 1199:
+Kode:             self.sensor_toggles[field].set(getattr(state, field))
+Penjelasan: Memanggil `self.sensor_toggles[field].set(getattr(state, field))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1200:
+Kode:         self.security_toggle.set(state.security_mode)
+Penjelasan: Memanggil `self.security_toggle.set(state.security_mode)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1201:
+Kode:         self.eco_toggle.set(state.energy_saving_mode)
+Penjelasan: Memanggil `self.eco_toggle.set(state.energy_saving_mode)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1202:
+Kode:         self.strategy1_toggle.set(home.policy.shutdown_enabled)
+Penjelasan: Memanggil `self.strategy1_toggle.set(home.policy.shutdown_enabled)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1203:
+Kode:         self.strategy2_toggle.set(home.policy.limits_enabled)
+Penjelasan: Memanggil `self.strategy2_toggle.set(home.policy.limits_enabled)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1204:
+Kode:         self.mode_var.set(home.mode.value)
+Penjelasan: Memanggil `self.mode_var.set(home.mode.value)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1205:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1206:
+Kode:         security = evaluate_security(state.security_mode, state.door_open, state.motion_detected)
+Penjelasan: Menetapkan variabel `security` dengan nilai `evaluate_security(state.security_mode, state.door_open, state.motion_detected)`.
+
+Line 1207:
+Kode:         if security.alarm_active:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `security.alarm_active` bernilai True.
+
+Line 1208:
+Kode:             set_pill(self.security_pill, "ALARM AKTIF", DANGER, DANGER_SOFT)
+Penjelasan: Memanggil `set_pill(self.security_pill, "ALARM AKTIF", DANGER, DANGER_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1209:
+Kode:         elif state.security_mode:
+Penjelasan: Percabangan alternatif (elif): blok di bawahnya hanya dijalankan jika kondisi `state.security_mode` bernilai True.
+
+Line 1210:
+Kode:             set_pill(self.security_pill, "AMAN / SECURE", OK, OK_SOFT)
+Penjelasan: Memanggil `set_pill(self.security_pill, "AMAN / SECURE", OK, OK_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1211:
+Kode:         else:
+Penjelasan: Cabang else: dijalankan bila semua kondisi if/elif/for di atasnya tidak terpenuhi.
+
+Line 1212:
+Kode:             set_pill(self.security_pill, "MODE KEAMANAN OFF", MUTED, NEUTRAL_SOFT)
+Penjelasan: Memanggil `set_pill(self.security_pill, "MODE KEAMANAN OFF", MUTED, NEUTRAL_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1213:
+Kode:         self.security_reason.configure(text=security.reason)
+Penjelasan: Memanggil `self.security_reason.configure(text=security.reason)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1214:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1215:
+Kode:         lighting = evaluate_lighting(home.mode, state.occupied, state.dark)
+Penjelasan: Menetapkan variabel `lighting` dengan nilai `evaluate_lighting(home.mode, state.occupied, state.dark)`.
+
+Line 1216:
+Kode:         set_pill(self.lighting_pill, "LAMPU ON" if lighting.lamp_on else "LAMPU OFF",
+Penjelasan: Memanggil `set_pill(self.lighting_pill, "LAMPU ON" if lighting.lamp_on else "LAMPU OFF", ACCENT if lighting.lamp_on el...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1217:
+Kode:                  ACCENT if lighting.lamp_on else MUTED,
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1216 (`set_pill(self.lighting_pill, "LAMPU ON" if lighting.lamp_...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1218:
+Kode:                  ACCENT_SOFT if lighting.lamp_on else NEUTRAL_SOFT)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1216 (`set_pill(self.lighting_pill, "LAMPU ON" if lighting.lamp_...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1219:
+Kode:         self.lighting_reason.configure(text=lighting.reason)
+Penjelasan: Memanggil `self.lighting_reason.configure(text=lighting.reason)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1220:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1221:
+Kode:         context = home.context()
+Penjelasan: Menetapkan variabel `context` dengan nilai `home.context()`.
+
+Line 1222:
+Kode:         self.energy_note.configure(
+Penjelasan: Memanggil `self.energy_note.configure( text=f"nonessential_allowed = occupied AND NOT energy_saving_mode → " f"{int(no...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1223:
+Kode:             text=f"nonessential_allowed = occupied AND NOT energy_saving_mode → "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1222 (`self.energy_note.configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1224:
+Kode:                  f"{int(nonessential_allowed(context, home.policy))}   |   "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1222 (`self.energy_note.configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1225:
+Kode:                  f"total kWh hari ini (simulasi): {total_energy_kwh(home.manager):.4f}")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1222 (`self.energy_note.configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1226:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1227:
+Kode:         for device in home.manager.devices:
+Penjelasan: Perulangan for: variabel `device` mengambil tiap elemen dari `home.manager.devices`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 1228:
+Kode:             widgets = self.device_rows[device.spec.name]
+Penjelasan: Menetapkan variabel `widgets` dengan nilai `self.device_rows[device.spec.name]`.
+
+Line 1229:
+Kode:             decision = em.evaluate_device(device, context, home.policy,
+Penjelasan: Menetapkan variabel `decision` dengan nilai `em.evaluate_device(device, context, home.policy, activation=not device.is_on)`.
+
+Line 1230:
+Kode:                                           activation=not device.is_on)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1229 (`decision = em.evaluate_device(device, context, home.policy,`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1231:
+Kode:             if device.is_on:
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `device.is_on` bernilai True.
+
+Line 1232:
+Kode:                 set_pill(widgets["pill"], "ON", ACCENT, ACCENT_SOFT)
+Penjelasan: Memanggil `set_pill(widgets["pill"], "ON", ACCENT, ACCENT_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1233:
+Kode:                 widgets["button"].configure(text="Matikan")
+Penjelasan: Memanggil `widgets["button"].configure(text="Matikan")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1234:
+Kode:             else:
+Penjelasan: Cabang else: dijalankan bila semua kondisi if/elif/for di atasnya tidak terpenuhi.
+
+Line 1235:
+Kode:                 set_pill(widgets["pill"], "OFF", MUTED, NEUTRAL_SOFT)
+Penjelasan: Memanggil `set_pill(widgets["pill"], "OFF", MUTED, NEUTRAL_SOFT)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1236:
+Kode:                 widgets["button"].configure(text="Nyalakan")
+Penjelasan: Memanggil `widgets["button"].configure(text="Nyalakan")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1237:
+Kode:             widgets["meta"].configure(
+Penjelasan: Memanggil `widgets["meta"].configure( text=f"{device.spec.category} · {device.spec.power_w:.0f} W · " f"{device.minute...` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1238:
+Kode:                 text=f"{device.spec.category} · {device.spec.power_w:.0f} W · "
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1237 (`widgets["meta"].configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 1239:
+Kode:                      f"{device.minutes_today} menit hari ini\n{decision.reason}")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 1237 (`widgets["meta"].configure(`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Hubungan antarbaris (fungsi `_sync_settings`, baris 1195-1239): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 1240:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1241:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1242:
+Kode: def main() -> None:
+Penjelasan: Mendefinisikan fungsi `main` dengan parameter: (tanpa parameter) dan tipe kembalian `None`. Tujuan: Menjalankan aplikasi GUI.
+
+Line 1243:
+Kode:     """Menjalankan aplikasi GUI."""
+Penjelasan: Bagian docstring `main`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 1244:
+Kode:     root = tk.Tk()
+Penjelasan: Menetapkan variabel `root` dengan nilai `tk.Tk()`.
+
+Line 1245:
+Kode:     SmartHomeApp(root)
+Penjelasan: Memanggil `SmartHomeApp(root)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 1246:
+Kode:     root.mainloop()
+Penjelasan: Memanggil `root.mainloop()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `main`, baris 1242-1246): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran. Tujuan blok: Menjalankan aplikasi GUI.
+
+Line 1247:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1248:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 1249:
+Kode: if __name__ == "__main__":
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `__name__ == "__main__"` bernilai True.
+
+Line 1250:
+Kode:     main()
+Penjelasan: Memanggil `main()` (hasilnya tidak disimpan; yang penting efeknya).
+
+~~~~
+
 ## tests/test_boolean_operations.py
 
 ~~~~text
@@ -8173,6 +13304,657 @@ Penjelasan: Memanggil `unittest.main()` (hasilnya tidak disimpan; yang penting e
 
 ~~~~
 
+## tests/test_gui.py
+
+~~~~text
+File: tests/test_gui.py
+
+Line 1:
+Kode: """Unit test lapisan GUI (butuh display). Dilewati otomatis bila Tk tidak tersedia.
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 2:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 3:
+Kode: Tes ini TIDAK menguji logika Boolean/kebijakan (sudah diuji modul aslinya);
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 4:
+Kode: yang diuji adalah kontrak GUI: setiap kontrol memanggil simulasi asli dan
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 5:
+Kode: tampilan mengikuti state setelah refresh().
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 6:
+Kode: """
+Penjelasan: Bagian docstring modul: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 7:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 8:
+Kode: import unittest
+Penjelasan: Mengimpor modul: unittest.
+
+Line 9:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 10:
+Kode: from config import default_config
+Penjelasan: Mengimpor default_config dari modul `config`.
+
+Line 11:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 12:
+Kode: _root = None
+Penjelasan: Menetapkan konstanta/variabel modul `_root` dengan nilai `None`.
+
+Line 13:
+Kode: TK_AVAILABLE = False
+Penjelasan: Menetapkan konstanta/variabel modul `TK_AVAILABLE` dengan nilai `False`.
+
+Line 14:
+Kode: try:
+Penjelasan: Awal blok try: kode di bawahnya dijalankan dan kesalahan yang mungkin muncul ditangkap oleh blok except. Exception handling: menangani atau melaporkan kesalahan agar program tidak berhenti mendadak.
+
+Line 15:
+Kode:     import tkinter as tk
+Penjelasan: Mengimpor modul: tkinter.
+
+Line 16:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 17:
+Kode:     _probe = tk.Tk()
+Penjelasan: Menetapkan variabel `_probe` dengan nilai `tk.Tk()`.
+
+Line 18:
+Kode:     _probe.withdraw()
+Penjelasan: Memanggil `_probe.withdraw()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 19:
+Kode:     _root = _probe
+Penjelasan: Menetapkan variabel `_root` dengan nilai `_probe`.
+
+Line 20:
+Kode:     TK_AVAILABLE = True
+Penjelasan: Menetapkan variabel `TK_AVAILABLE` dengan nilai `True`.
+
+Line 21:
+Kode: except Exception:  # pragma: no cover - lingkungan tanpa display
+Penjelasan: Penangkap kesalahan `except Exception: # pragma: no cover - lingkungan tanpa display`: dijalankan bila blok try melempar exception yang sesuai, sehingga program tidak berhenti mendadak.
+
+Line 22:
+Kode:     TK_AVAILABLE = False
+Penjelasan: Menetapkan variabel `TK_AVAILABLE` dengan nilai `False`.
+
+Line 23:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 24:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 25:
+Kode: @unittest.skipUnless(TK_AVAILABLE, "Tkinter/display tidak tersedia")
+Penjelasan: Dekorator `@unittest.skipUnless(TK_AVAILABLE, "Tkinter/display tidak tersedia")`: memodifikasi class/fungsi di bawahnya (mis. membuat dataclass).
+
+Line 26:
+Kode: class TestGuiStateSync(unittest.TestCase):
+Penjelasan: Mendefinisikan class `TestGuiStateSync` turunan unittest.TestCase dengan dekorator @unittest.skipUnless(TK_AVAILABLE, 'Tkinter/display tidak tersedia'). Tujuan: Memastikan GUI tidak menyimpan salinan state sendiri.
+
+Line 27:
+Kode:     """Memastikan GUI tidak menyimpan salinan state sendiri."""
+Penjelasan: Bagian docstring `TestGuiStateSync`: dokumentasi (bukan logika program) yang menjelaskan tujuan, parameter, nilai kembalian, atau rumus.
+
+Line 28:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 29:
+Kode:     @classmethod
+Penjelasan: Dekorator `@classmethod`: memodifikasi class/fungsi di bawahnya (mis. membuat dataclass).
+
+Line 30:
+Kode:     def setUpClass(cls) -> None:
+Penjelasan: Mendefinisikan fungsi `setUpClass` dengan parameter: cls dan tipe kembalian `None`.
+
+Line 31:
+Kode:         import gui
+Penjelasan: Mengimpor modul: gui.
+
+Line 32:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 33:
+Kode:         cls.gui = gui
+Penjelasan: Menetapkan variabel `cls.gui` dengan nilai `gui`.
+
+Line 34:
+Kode:         assert _root is not None
+Penjelasan: Memastikan kondisi `_root is not None` benar. Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 35:
+Kode:         cls.root = _root
+Penjelasan: Menetapkan variabel `cls.root` dengan nilai `_root`.
+
+Line 36:
+Kode:         cls.app = gui.SmartHomeApp(cls.root)
+Penjelasan: Menetapkan variabel `cls.app` dengan nilai `gui.SmartHomeApp(cls.root)`.
+
+Line 37:
+Kode:         cls.root.update_idletasks()
+Penjelasan: Memanggil `cls.root.update_idletasks()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `setUpClass`, baris 30-37): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 38:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 39:
+Kode:     @classmethod
+Penjelasan: Dekorator `@classmethod`: memodifikasi class/fungsi di bawahnya (mis. membuat dataclass).
+
+Line 40:
+Kode:     def tearDownClass(cls) -> None:
+Penjelasan: Mendefinisikan fungsi `tearDownClass` dengan parameter: cls dan tipe kembalian `None`.
+
+Line 41:
+Kode:         cls.root.destroy()
+Penjelasan: Memanggil `cls.root.destroy()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `tearDownClass`, baris 40-41): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 42:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 43:
+Kode:     def test_three_pages_exist(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_three_pages_exist` dengan parameter: self dan tipe kembalian `None`.
+
+Line 44:
+Kode:         self.assertEqual(sorted(self.app.pages), ["dashboard", "logic", "settings"])
+Penjelasan: Memanggil `self.assertEqual(sorted(self.app.pages), ["dashboard", "logic", "settings"])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_three_pages_exist`, baris 43-44): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 45:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 46:
+Kode:     def test_sensor_toggle_updates_simulation(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_sensor_toggle_updates_simulation` dengan parameter: self dan tipe kembalian `None`.
+
+Line 47:
+Kode:         self.app.on_sensor("door_open", True)
+Penjelasan: Memanggil `self.app.on_sensor("door_open", True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 48:
+Kode:         self.assertTrue(self.app.home.state.door_open)
+Penjelasan: Memanggil `self.assertTrue(self.app.home.state.door_open)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 49:
+Kode:         self.app.on_sensor("door_open", False)
+Penjelasan: Memanggil `self.app.on_sensor("door_open", False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 50:
+Kode:         self.assertFalse(self.app.home.state.door_open)
+Penjelasan: Memanggil `self.assertFalse(self.app.home.state.door_open)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_sensor_toggle_updates_simulation`, baris 46-50): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 51:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 52:
+Kode:     def test_alarm_follows_security_rule(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_alarm_follows_security_rule` dengan parameter: self dan tipe kembalian `None`.
+
+Line 53:
+Kode:         from security import evaluate_security
+Penjelasan: Mengimpor evaluate_security dari modul `security`.
+
+Line 54:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 55:
+Kode:         self.app.on_security_mode(True)
+Penjelasan: Memanggil `self.app.on_security_mode(True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 56:
+Kode:         self.app.on_sensor("motion_detected", True)
+Penjelasan: Memanggil `self.app.on_sensor("motion_detected", True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 57:
+Kode:         expected = evaluate_security(True, self.app.home.state.door_open, True).alarm_active
+Penjelasan: Menetapkan variabel `expected` dengan nilai `evaluate_security(True, self.app.home.state.door_open, True).alarm_active`.
+
+Line 58:
+Kode:         self.assertEqual(expected, self.app.home.state.security_mode and True)
+Penjelasan: Memanggil `self.assertEqual(expected, self.app.home.state.security_mode and True)` (hasilnya tidak disimpan; yang penting efeknya). Ekspresi Boolean: memakai operator Python and/or/not (padanan AND/OR/NOT).
+
+Line 59:
+Kode:         self.assertEqual(self.app.rule_widgets[0]["pill"].cget("text"),
+Penjelasan: Memanggil `self.assertEqual(self.app.rule_widgets[0]["pill"].cget("text"), "ALARM AKTIF" if expected else "ALARM MATI")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 60:
+Kode:                          "ALARM AKTIF" if expected else "ALARM MATI")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 59 (`self.assertEqual(self.app.rule_widgets[0]["pill"].cget("t...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 61:
+Kode:         self.app.on_sensor("motion_detected", False)
+Penjelasan: Memanggil `self.app.on_sensor("motion_detected", False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 62:
+Kode:         self.app.on_security_mode(False)
+Penjelasan: Memanggil `self.app.on_security_mode(False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_alarm_follows_security_rule`, baris 52-62): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 63:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 64:
+Kode:     def test_lighting_toggle_drives_conditional_device(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_lighting_toggle_drives_conditional_device` dengan parameter: self dan tipe kembalian `None`.
+
+Line 65:
+Kode:         self.app.on_lighting_mode_value("AUTO")
+Penjelasan: Memanggil `self.app.on_lighting_mode_value("AUTO")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 66:
+Kode:         self.app.on_sensor("occupied", True)
+Penjelasan: Memanggil `self.app.on_sensor("occupied", True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 67:
+Kode:         self.app.on_sensor("dark", True)
+Penjelasan: Memanggil `self.app.on_sensor("dark", True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 68:
+Kode:         self.assertTrue(self.app.home.manager.find("Main Lighting").is_on)
+Penjelasan: Memanggil `self.assertTrue(self.app.home.manager.find("Main Lighting").is_on)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 69:
+Kode:         self.app.on_sensor("dark", False)
+Penjelasan: Memanggil `self.app.on_sensor("dark", False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 70:
+Kode:         self.assertFalse(self.app.home.manager.find("Main Lighting").is_on)
+Penjelasan: Memanggil `self.assertFalse(self.app.home.manager.find("Main Lighting").is_on)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_lighting_toggle_drives_conditional_device`, baris 64-70): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 71:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 72:
+Kode:     def test_essential_device_cannot_be_switched_off(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_essential_device_cannot_be_switched_off` dengan parameter: self dan tipe kembalian `None`.
+
+Line 73:
+Kode:         self.app.on_device("Refrigerator")
+Penjelasan: Memanggil `self.app.on_device("Refrigerator")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 74:
+Kode:         self.assertTrue(self.app.home.manager.find("Refrigerator").is_on)
+Penjelasan: Memanggil `self.assertTrue(self.app.home.manager.find("Refrigerator").is_on)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_essential_device_cannot_be_switched_off`, baris 72-74): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 75:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 76:
+Kode:     def test_energy_saving_blocks_nonessential(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_energy_saving_blocks_nonessential` dengan parameter: self dan tipe kembalian `None`.
+
+Line 77:
+Kode:         self.app.on_energy_saving(False)
+Penjelasan: Memanggil `self.app.on_energy_saving(False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 78:
+Kode:         self.app.on_device("Television")
+Penjelasan: Memanggil `self.app.on_device("Television")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 79:
+Kode:         self.assertTrue(self.app.home.manager.find("Television").is_on)
+Penjelasan: Memanggil `self.assertTrue(self.app.home.manager.find("Television").is_on)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 80:
+Kode:         self.app.on_energy_saving(True)
+Penjelasan: Memanggil `self.app.on_energy_saving(True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 81:
+Kode:         self.assertFalse(self.app.home.manager.find("Television").is_on)
+Penjelasan: Memanggil `self.assertFalse(self.app.home.manager.find("Television").is_on)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 82:
+Kode:         self.app.on_energy_saving(False)
+Penjelasan: Memanggil `self.app.on_energy_saving(False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_energy_saving_blocks_nonessential`, baris 76-82): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 83:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 84:
+Kode:     def test_appliance_count_matches_simulation(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_appliance_count_matches_simulation` dengan parameter: self dan tipe kembalian `None`.
+
+Line 85:
+Kode:         on = sum(1 for d in self.app.home.manager.devices if d.is_on)
+Penjelasan: Menetapkan variabel `on` dengan nilai `sum(1 for d in self.app.home.manager.devices if d.is_on)`.
+
+Line 86:
+Kode:         self.assertIn(f"{on} /", self.app.stat["devices"][0].cget("text"))
+Penjelasan: Memanggil `self.assertIn(f"{on} /", self.app.stat["devices"][0].cget("text"))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_appliance_count_matches_simulation`, baris 84-86): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 87:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 88:
+Kode:     def test_all_operators_render_correct_arity(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_all_operators_render_correct_arity` dengan parameter: self dan tipe kembalian `None`.
+
+Line 89:
+Kode:         from boolean_operations import OPERATOR_NAMES, operator_arity, truth_table
+Penjelasan: Mengimpor OPERATOR_NAMES, operator_arity, truth_table dari modul `boolean_operations`.
+
+Line 90:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 91:
+Kode:         for name in OPERATOR_NAMES:
+Penjelasan: Perulangan for: variabel `name` mengambil tiap elemen dari `OPERATOR_NAMES`, dan blok di bawahnya diulang untuk tiap elemen.
+
+Line 92:
+Kode:             self.app.select_operator(name)
+Penjelasan: Memanggil `self.app.select_operator(name)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 93:
+Kode:             rows = self.app.truth_table.get_children()
+Penjelasan: Menetapkan variabel `rows` dengan nilai `self.app.truth_table.get_children()`.
+
+Line 94:
+Kode:             self.assertEqual(len(rows), 2 ** operator_arity(name))
+Penjelasan: Memanggil `self.assertEqual(len(rows), 2 ** operator_arity(name))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 95:
+Kode:             shown = [tuple(self.app.truth_table.item(r, "values")[:-1]) for r in rows]
+Penjelasan: Menetapkan variabel `shown` dengan nilai `[tuple(self.app.truth_table.item(r, "values")[:-1]) for r in rows]`.
+
+Line 96:
+Kode:             expected = [tuple(str(int(v)) for v in inputs) for inputs, _ in truth_table(name)]
+Penjelasan: Menetapkan variabel `expected` dengan nilai `[tuple(str(int(v)) for v in inputs) for inputs, _ in truth_table(name)]`.
+
+Line 97:
+Kode:             self.assertEqual(shown, expected)
+Penjelasan: Memanggil `self.assertEqual(shown, expected)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 98:
+Kode:             outputs = [self.app.truth_table.item(r, "values")[-1] for r in rows]
+Penjelasan: Menetapkan variabel `outputs` dengan nilai `[self.app.truth_table.item(r, "values")[-1] for r in rows]`.
+
+Line 99:
+Kode:             self.assertEqual(outputs, [str(int(o)) for _, o in truth_table(name)])
+Penjelasan: Memanggil `self.assertEqual(outputs, [str(int(o)) for _, o in truth_table(name)])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_all_operators_render_correct_arity`, baris 88-99): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 100:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 101:
+Kode:     def test_operator_result_matches_module(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_operator_result_matches_module` dengan parameter: self dan tipe kembalian `None`.
+
+Line 102:
+Kode:         from boolean_operations import evaluate_operator
+Penjelasan: Mengimpor evaluate_operator dari modul `boolean_operations`.
+
+Line 103:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 104:
+Kode:         self.app.select_operator("NOT")
+Penjelasan: Memanggil `self.app.select_operator("NOT")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 105:
+Kode:         expected = evaluate_operator("NOT", self.app.input_a)
+Penjelasan: Menetapkan variabel `expected` dengan nilai `evaluate_operator("NOT", self.app.input_a)`.
+
+Line 106:
+Kode:         self.assertEqual(self.app.output_label.cget("text"),
+Penjelasan: Memanggil `self.assertEqual(self.app.output_label.cget("text"), f"NOT({int(self.app.input_a)}) = {int(expected)}")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 107:
+Kode:                          f"NOT({int(self.app.input_a)}) = {int(expected)}")
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 106 (`self.assertEqual(self.app.output_label.cget("text"),`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Hubungan antarbaris (fungsi `test_operator_result_matches_module`, baris 101-107): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 108:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 109:
+Kode:     def test_rules_mirror_application_state(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_rules_mirror_application_state` dengan parameter: self dan tipe kembalian `None`.
+
+Line 110:
+Kode:         state = self.app.home.state
+Penjelasan: Menetapkan variabel `state` dengan nilai `self.app.home.state`.
+
+Line 111:
+Kode:         self.app.refresh_all()
+Penjelasan: Memanggil `self.app.refresh_all()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 112:
+Kode:         self.assertEqual(len(self.app.rule_widgets), 8)
+Penjelasan: Memanggil `self.assertEqual(len(self.app.rule_widgets), 8)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 113:
+Kode:         expressions = [w["expr"].cget("text") for w in self.app.rule_widgets]
+Penjelasan: Menetapkan variabel `expressions` dengan nilai `[w["expr"].cget("text") for w in self.app.rule_widgets]`.
+
+Line 114:
+Kode:         self.assertIn("alarm_active = security_mode AND (door_open OR motion_detected)",
+Penjelasan: Memanggil `self.assertIn("alarm_active = security_mode AND (door_open OR motion_detected)", expressions)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 115:
+Kode:                       expressions)
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 114 (`self.assertIn("alarm_active = security_mode AND (door_ope...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 116:
+Kode:         self.assertTrue(any("lamp_on = occupied AND dark" in e for e in expressions))
+Penjelasan: Memanggil `self.assertTrue(any("lamp_on = occupied AND dark" in e for e in expressions))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 117:
+Kode:         self.assertTrue(any("nonessential_allowed = occupied AND NOT energy_saving_mode" in e
+Penjelasan: Memanggil `self.assertTrue(any("nonessential_allowed = occupied AND NOT energy_saving_mode" in e for e in expressions))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 118:
+Kode:                             for e in expressions))
+Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 117 (`self.assertTrue(any("nonessential_allowed = occupied AND ...`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
+
+Line 119:
+Kode:         self.app.on_sensor("door_open", True)
+Penjelasan: Memanggil `self.app.on_sensor("door_open", True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 120:
+Kode:         self.assertIn("door_open=1", self.app.rule_widgets[0]["values"].cget("text"))
+Penjelasan: Memanggil `self.assertIn("door_open=1", self.app.rule_widgets[0]["values"].cget("text"))` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 121:
+Kode:         self.app.on_sensor("door_open", False)
+Penjelasan: Memanggil `self.app.on_sensor("door_open", False)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 122:
+Kode:         self.assertFalse(state.door_open)
+Penjelasan: Memanggil `self.assertFalse(state.door_open)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_rules_mirror_application_state`, baris 109-122): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 123:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 124:
+Kode:     def test_reset_restores_initial_state_and_widgets(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_reset_restores_initial_state_and_widgets` dengan parameter: self dan tipe kembalian `None`.
+
+Line 125:
+Kode:         self.app.on_security_mode(True)
+Penjelasan: Memanggil `self.app.on_security_mode(True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 126:
+Kode:         self.app.on_sensor("dark", True)
+Penjelasan: Memanggil `self.app.on_sensor("dark", True)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 127:
+Kode:         self.app.on_device("Television")
+Penjelasan: Memanggil `self.app.on_device("Television")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 128:
+Kode:         self.app.on_advance()
+Penjelasan: Memanggil `self.app.on_advance()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 129:
+Kode:         self.app.home = self.app._new_home()
+Penjelasan: Menetapkan variabel `self.app.home` dengan nilai `self.app._new_home()`.
+
+Line 130:
+Kode:         self.app._rebuild_device_rows()
+Penjelasan: Memanggil `self.app._rebuild_device_rows()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 131:
+Kode:         self.app.refresh_all()
+Penjelasan: Memanggil `self.app.refresh_all()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 132:
+Kode:         self.root.update_idletasks()
+Penjelasan: Memanggil `self.root.update_idletasks()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 133:
+Kode:         state = self.app.home.state
+Penjelasan: Menetapkan variabel `state` dengan nilai `self.app.home.state`.
+
+Line 134:
+Kode:         self.assertFalse(state.security_mode)
+Penjelasan: Memanggil `self.assertFalse(state.security_mode)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 135:
+Kode:         self.assertFalse(state.dark)
+Penjelasan: Memanggil `self.assertFalse(state.dark)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 136:
+Kode:         self.assertFalse(self.app.home.manager.find("Television").is_on)
+Penjelasan: Memanggil `self.assertFalse(self.app.home.manager.find("Television").is_on)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 137:
+Kode:         on_names = [d.spec.name for d in self.app.home.manager.devices if d.is_on]
+Penjelasan: Menetapkan variabel `on_names` dengan nilai `[d.spec.name for d in self.app.home.manager.devices if d.is_on]`.
+
+Line 138:
+Kode:         self.assertEqual(on_names, ["Refrigerator"])
+Penjelasan: Memanggil `self.assertEqual(on_names, ["Refrigerator"])` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 139:
+Kode:         self.assertEqual(len(self.app.device_rows), 5)
+Penjelasan: Memanggil `self.assertEqual(len(self.app.device_rows), 5)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 140:
+Kode:         # widget hasil rebuild tetap terhubung ke simulasi
+Penjelasan: Komentar: penjelasan untuk pembaca, tidak dieksekusi Python.
+
+Line 141:
+Kode:         self.app.on_device("Fan")
+Penjelasan: Memanggil `self.app.on_device("Fan")` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 142:
+Kode:         self.assertTrue(self.app.home.manager.find("Fan").is_on)
+Penjelasan: Memanggil `self.assertTrue(self.app.home.manager.find("Fan").is_on)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_reset_restores_initial_state_and_widgets`, baris 124-142): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 143:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 144:
+Kode:     def test_energy_uses_simulation_values(self) -> None:
+Penjelasan: Mendefinisikan fungsi `test_energy_uses_simulation_values` dengan parameter: self dan tipe kembalian `None`.
+
+Line 145:
+Kode:         from energy_manager import total_energy_kwh
+Penjelasan: Mengimpor total_energy_kwh dari modul `energy_manager`.
+
+Line 146:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 147:
+Kode:         self.app.refresh_all()
+Penjelasan: Memanggil `self.app.refresh_all()` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 148:
+Kode:         expected = f"{total_energy_kwh(self.app.home.manager):.4f} kWh"
+Penjelasan: Menetapkan variabel `expected` dengan nilai `f"{total_energy_kwh(self.app.home.manager):.4f} kWh"`.
+
+Line 149:
+Kode:         self.assertEqual(self.app.stat["energy"][0].cget("text"), expected)
+Penjelasan: Memanggil `self.assertEqual(self.app.stat["energy"][0].cget("text"), expected)` (hasilnya tidak disimpan; yang penting efeknya).
+
+Line 150:
+Kode:         self.assertIn("simulasi", self.app.stat["energy"][1].cget("text").lower())
+Penjelasan: Memanggil `self.assertIn("simulasi", self.app.stat["energy"][1].cget("text").lower())` (hasilnya tidak disimpan; yang penting efeknya).
+
+Hubungan antarbaris (fungsi `test_energy_uses_simulation_values`, baris 144-150): baris pertama menetapkan nama dan parameter, baris-baris badan dijalankan berurutan dari atas ke bawah, lalu return/raise menentukan keluaran.
+
+Line 151:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 152:
+Kode: 
+Penjelasan: Baris kosong: pemisah visual antarbagian agar kode mudah dibaca; tidak menjalankan instruksi.
+
+Line 153:
+Kode: if __name__ == "__main__":
+Penjelasan: Percabangan (if): blok di bawahnya hanya dijalankan jika kondisi `__name__ == "__main__"` bernilai True.
+
+Line 154:
+Kode:     unittest.main()
+Penjelasan: Memanggil `unittest.main()` (hasilnya tidak disimpan; yang penting efeknya).
+
+~~~~
+
 ## tools/generate_line_guide.py
 
 ~~~~text
@@ -8275,7 +14057,7 @@ Kode:     "boolean_operations.py", "config.py", "sensors.py", "security.py", "li
 Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 23 (`SOURCE_FILES = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
 
 Line 25:
-Kode:     "appliances.py", "energy_manager.py", "research.py", "main.py",
+Kode:     "appliances.py", "energy_manager.py", "research.py", "main.py", "gui.py",
 Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 23 (`SOURCE_FILES = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
 
 Line 26:
@@ -8283,7 +14065,7 @@ Kode:     "tests/test_boolean_operations.py", "tests/test_security.py", "tests/t
 Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 23 (`SOURCE_FILES = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
 
 Line 27:
-Kode:     "tests/test_appliances.py", "tests/test_energy_manager.py",
+Kode:     "tests/test_appliances.py", "tests/test_energy_manager.py", "tests/test_gui.py",
 Penjelasan: Lanjutan dari pernyataan yang dimulai pada baris 23 (`SOURCE_FILES = [`): bagian ini adalah elemen/argumen/ekspresi yang memperpanjang pernyataan tersebut.
 
 Line 28:

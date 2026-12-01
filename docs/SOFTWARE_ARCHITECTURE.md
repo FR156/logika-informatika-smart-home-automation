@@ -4,7 +4,8 @@
 
 ```text
 smart-home-automation/
-├── main.py                 # entry point CLI, menu, integrasi
+├── main.py                 # entry point CLI, menu, integrasi, kelas SmartHome (state aplikasi)
+├── gui.py                  # entry point GUI Tkinter (Dashboard / Pengaturan / Logika)
 ├── config.py               # kategori, daftar perangkat, daya, batas, load/save JSON
 ├── boolean_operations.py   # AND OR NOT XOR NAND NOR + tabel kebenaran
 ├── sensors.py              # SensorState, parse input, diagnostik XOR/NOR/NAND
@@ -15,7 +16,7 @@ smart-home-automation/
 ├── research.py             # Experiment 1-3, simulasi sehari, ekspor CSV
 ├── data/config.json        # konfigurasi (daya & batas penggunaan dapat diubah)
 ├── data/research_results.csv
-├── tests/                  # 5 file unittest (53 test)
+├── tests/                  # 6 file unittest (64 test; test_gui.py dilewati tanpa display)
 ├── tools/generate_line_guide.py   # pembuat LINE_BY_LINE_GUIDE (penyimpangan dari rancangan awal)
 └── docs/
 ```
@@ -112,3 +113,31 @@ flowchart TD
 - **Mudah dijelaskan:** anggota kelompok dapat mempelajari satu modul pada satu waktu.
 - **Konsistensi logika:** seluruh operasi Boolean berasal dari `boolean_operations.py`.
 - **Reproduktif:** `research.py` memakai logika sistem yang sama sehingga hasil simulasi mencerminkan implementasi, bukan salinan terpisah.
+
+## 6. Lapisan GUI (`gui.py`)
+
+Prinsip lapisan GUI:
+
+- **Satu sumber kebenaran.** GUI tidak menyimpan salinan sensor, perangkat, atau kebijakan.
+  Semua nilai dibaca dari `SmartHome` (`home.state`, `home.mode`, `home.manager`, `home.policy`).
+- **Tidak ada logika ganda.** Rumus Boolean, tabel kebenaran, dan keputusan izin perangkat selalu
+  berasal dari modul asli (`evaluate_security`, `evaluate_lighting`, `evaluate_operator`,
+  `truth_table`, `evaluate_device`, `request_turn_on`, `usage_flags`).
+- **Alur satu arah saat interaksi.** Widget → ubah state lewat API simulasi → `SmartHome.refresh()`
+  → `refresh_all()` membaca ulang state → seluruh widget diperbarui. Tidak ada polling berkala;
+  pembaruan dipicu oleh event.
+- **Thread.** Semua operasi berjalan di thread utama Tkinter (tanpa thread tambahan).
+- **CLI tidak berubah.** `main.py` tetap entry point CLI dan tetap menjadi pemilik kelas `SmartHome`.
+
+```mermaid
+flowchart TD
+    GUI[gui.py<br/>Tkinter/ttk] -->|memakai| SH[SmartHome di main.py]
+    SH --> SEN[sensors.py]
+    SH --> SEC[security.py]
+    SH --> LIG[lighting.py]
+    SH --> ENG[energy_manager.py]
+    GUI -->|baca rumus & nilai| BOOL[boolean_operations.py]
+    GUI -->|evaluasi tampilan| SEC
+    GUI -->|evaluasi tampilan| LIG
+    CLI[main.py CLI] -->|memakai| SH
+```

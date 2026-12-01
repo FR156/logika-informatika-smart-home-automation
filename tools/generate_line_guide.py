@@ -22,9 +22,9 @@ COMPOUND = (ast.FunctionDef, ast.ClassDef, ast.If, ast.For, ast.While, ast.Try, 
 
 SOURCE_FILES = [
     "boolean_operations.py", "config.py", "sensors.py", "security.py", "lighting.py",
-    "appliances.py", "energy_manager.py", "research.py", "main.py",
+    "appliances.py", "energy_manager.py", "research.py", "main.py", "gui.py",
     "tests/test_boolean_operations.py", "tests/test_security.py", "tests/test_lighting.py",
-    "tests/test_appliances.py", "tests/test_energy_manager.py",
+    "tests/test_appliances.py", "tests/test_energy_manager.py", "tests/test_gui.py",
     "tools/generate_line_guide.py",
 ]
 
