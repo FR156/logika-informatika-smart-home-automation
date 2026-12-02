@@ -87,6 +87,3 @@ Daya dan batas penggunaan ada di `config.py` (default) dan `data/config.json` (m
 3. `docs/SOFTWARE_ARCHITECTURE.md` — struktur dan diagram.
 4. `docs/LINE_BY_LINE_GUIDE.md` — penjelasan setiap baris kode (dibuat otomatis dari kode).
 5. `docs/TESTING_REPORT.md`, `docs/RESEARCH_METHODOLOGY.md`, `docs/JOURNAL_NOTES.md`.
-
-## Catatan
-Hasil energi adalah simulasi, bukan pengukuran listrik nyata. Referensi akademik pada jurnal belum diisi (ditandai `[PERLU REFERENSI]`).
